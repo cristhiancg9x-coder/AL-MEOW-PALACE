@@ -16,6 +16,10 @@
     "city": "Lima",
     "country": "PE"
   },
+  "caretaker": {
+    "_comment": "Foto REAL de Mr. Gean con los gatos (ej. assets/mr-gean.jpg). Aparece en la historia y en los datos para Google. Vacío = no se muestra.",
+    "photo": ""
+  },
   "social": {
     "_comment": "Pega las URLs completas de tus perfiles (ej. https://www.instagram.com/tu_usuario). Vacío = no se muestra.",
     "instagram": "",
@@ -41,12 +45,12 @@
     "usdt": {
       "network": "Tron (TRC20)",
       "address": "TPQxqrk4vTg7uvPciY3PLF3LaeCobEQvyf",
-      "qr": "assets/qr-usdt.jpeg"
+      "qr": "assets/qr-usdt-code.jpg"
     },
     "btc": {
       "network": "Bitcoin (BTC)",
       "address": "16knqtZoFVvfWaUUFMAmm13T6vsdrCDGdd",
-      "qr": "assets/qr-btc.jpeg"
+      "qr": "assets/qr-btc-code.jpg"
     },
     "card": {
       "_comment": "Opcional: enlace de pago con tarjeta (Ko-fi, Buy Me a Coffee, etc.). Vacío = no se muestra.",
@@ -137,5 +141,7 @@
       "photo": "",
       "featured": true
     }
-  ]
+  ],
+  "indexNowKey": "a1035c62dcffbf4d0ae11c63f0d0a3fc",
+  "_catStoryHelp": "Para crear la página propia de un gato: pon su foto real en cats[].photo y escribe su historia en src/content/<lang>.json → cats.items.<id>.story (lista de párrafos, mínimo 150 palabras)."
 }

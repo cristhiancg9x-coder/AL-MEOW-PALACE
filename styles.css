@@ -1129,3 +1129,24 @@ strong { color: var(--text); font-weight: 700; }
   .tier:last-child { grid-column: 1 / -1; border-color: var(--line-strong); background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), var(--surface)); }
 }
 .throne-approx { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+
+/* ---------- Sub-pages (cat stories, updates) ---------- */
+.subpage main { padding-bottom: 5rem; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--muted); }
+.breadcrumbs li:not(:last-child)::after { content: '›'; margin-inline-start: 0.35rem; color: var(--gold); }
+.breadcrumbs a { color: var(--text-2); }
+.cat-page p { margin-bottom: 1rem; font-size: 1.05rem; }
+.cat-page-photo { margin: 1rem 0 1.5rem; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line-strong); box-shadow: var(--shadow); }
+.cat-page-photo img { width: 100%; height: auto; }
+.others-title { font-family: var(--serif); color: var(--gold-light); font-size: 1.3rem; margin: 2rem 0 1rem; }
+.other-cats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.75rem; }
+.other-cat { display: grid; justify-items: center; gap: 0.4rem; padding: 0.75rem; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); text-decoration: none; font-weight: 700; color: var(--gold-light); text-align: center; }
+.other-cat img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.cat-name a { color: inherit; text-decoration: none; }
+.cat-name a:hover { text-decoration: underline; }
+.caretaker { float: right; margin: 0 0 1rem 1rem; }
+.caretaker img { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
+.subpage .updates-list { margin-top: 1.5rem; }
+
+/* Crypto QR codes are square: never stretch them */
+.crypto-qr { object-fit: contain; }

@@ -3,9 +3,12 @@
   "private": true,
   "description": "Al-Meow Palace — donation site for 9 rescued cats in Lima, Peru.",
   "type": "module",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "generate": "node scripts/build.mjs",
-    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   }
 }

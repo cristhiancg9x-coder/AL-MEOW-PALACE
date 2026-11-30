@@ -56,3 +56,20 @@ Vercel sirve los archivos estáticos de la raíz. Haz `npm run generate`, commit
 - El **Mecenas Fundador** es quien tenga la fecha (`date`) más antigua.
 - Sin donantes, los tronos se muestran vacantes con "YOU? / ¿TÚ?". **Nunca agregues donantes inventados.**
 - La escena 3D (Three.js) se carga solo cuando llegas a esa sección. No se carga con ahorro de datos ni en dispositivos sin WebGL. Con "reducir movimiento" se queda quieta.
+
+## 📄 Páginas extra (se crean solas, solo con contenido real)
+
+- **Página de cada gato** (`/cats/<id>/` y `/es/gatos/<id>/`): pon su foto real en `cats[].photo` y escribe su historia en `src/content/<lang>.json` → `cats.items.<id>.story`, una lista de párrafos con **150 palabras como mínimo**. Si no llega a ese mínimo, la página no se crea, para que Google no vea páginas vacías.
+- **Novedades** (`/updates/` y `/es/novedades/`): agrega entradas con fecha en `updates`. La portada muestra las últimas y enlaza a la página completa.
+- **Foto de Mr. Gean:** `caretaker.photo`. Aparece en la historia y en los datos para Google.
+- Cada `npm run generate` borra y vuelve a crear estas páginas, así que si quitas un gato o una novedad, también desaparece de la web.
+
+## 🔎 Avisar a Bing/ChatGPT de los cambios (IndexNow)
+
+Después de publicar (git push y esperar a que Vercel termine):
+
+```bash
+npm run indexnow
+```
+
+Envía las URLs del sitemap a IndexNow (Bing, que alimenta la búsqueda de Copilot y ChatGPT). El archivo de clave `<clave>.txt` se genera solo.

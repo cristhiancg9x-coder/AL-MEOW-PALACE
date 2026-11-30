@@ -150,7 +150,8 @@
     ],
     "quote": "«Gracias por ser el protector que sus vidas necesitan.»",
     "signature": "Mr. Gean",
-    "signatureRole": "Cuidador de los 9 gatos y creador de Al-Meow Palace"
+    "signatureRole": "Cuidador de los 9 gatos y creador de Al-Meow Palace",
+    "photoAlt": "Mr. Gean con los gatos rescatados"
   },
   "impact": {
     "kicker": "Tu aporte",
@@ -334,7 +335,8 @@
     "contactTitle": "Contacto",
     "followTitle": "Síguenos",
     "rights": "Al-Meow Palace · Una iniciativa de Mr. Gean · Lima, Perú",
-    "joke": "Ningún gato fue obligado a usar coronas de oro macizo durante la creación de esta web."
+    "joke": "Ningún gato fue obligado a usar coronas de oro macizo durante la creación de esta web.",
+    "updated": "Actualizado el"
   },
   "thrones": {
     "kicker": "La Sala del Trono",
@@ -367,5 +369,24 @@
     },
     "note": "Los tronos y el Muro de Honor se actualizan a mano después de confirmar cada donación, y solo con permiso de quien dona.",
     "subtitleEmpty": "Ahora mismo todos los tronos esperan a alguien digno."
+  },
+  "catPage": {
+    "base": "/es/gatos/",
+    "home": "Inicio",
+    "title": "{name}, gato rescatado en Lima | Al-Meow Palace",
+    "description": "Conoce a {name}: {bio}… Ayuda a este gato rescatado y a los 5 recién nacidos.",
+    "h1": "Conoce a {name}",
+    "helpTitle": "Ayuda a {name} y a toda la familia",
+    "helpText": "Cada aporte paga comida, leche para los gatitos y veterinario para los 9. Los mayores mecenas ocupan un trono real 👑.",
+    "others": "Conoce al resto de la familia"
+  },
+  "updatesPage": {
+    "path": "/es/novedades/",
+    "title": "Novedades de los 9 gatos rescatados | Al-Meow Palace",
+    "description": "Noticias con fecha, fotos y avances de Naranjosa, sus 5 recién nacidos, Gatito, Tomy y Manchas en Lima, Perú.",
+    "h1": "Novedades de los gatos",
+    "intro": "Noticias reales y con fecha desde el palacio: cómo crecen los gatitos, visitas al veterinario y en qué se usaron tus aportes.",
+    "ctaTitle": "¿Quieres ser parte de la próxima novedad?",
+    "seeAll": "Ver todas las novedades"
   }
 }

@@ -11,7 +11,7 @@
  *
  * Usage: npm run generate   (or: node scripts/build.mjs)
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -148,7 +148,7 @@ function catCard(cat, c) {
               <figcaption class="cat-badge">${esc(t.badge)}</figcaption>
             </figure>
             <div class="cat-body">
-              <h3 class="cat-name">${esc(t.name)}</h3>
+              <h3 class="cat-name">${hasCatPage(c.lang, cat) ? `<a href="${catPath(c.lang, cat.id)}">${esc(t.name)}</a>` : esc(t.name)}</h3>
               <p class="cat-role">${esc(t.role)}</p>
               <p class="cat-bio">${md(t.bio)}</p>
               <p class="cat-needs"><span class="cat-needs-label">${esc(c.cats.needsLabel)}:</span> ${t.needs.map((n) => `<span class="chip">${esc(n)}</span>`).join(' ')}</p>
@@ -405,6 +405,238 @@ function updatesBlock(c) {
         </div>`;
 }
 
+/* ---------- Sub-pages: per-cat stories + updates journal (quality-gated) ---------- */
+const MIN_STORY_WORDS = 150;
+const wordCount = (arr = []) => arr.join(' ').split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
+const catPath = (lang, id) => `${content[lang].catPage.base}${id}/`;
+/** A cat page exists for a language only with a real photo AND a real story (no thin pages). */
+function hasCatPage(lang, cat) {
+  const t = content[lang].cats.items[cat.id];
+  return Boolean(cat.photo && t && Array.isArray(t.story) && wordCount(t.story) >= MIN_STORY_WORDS);
+}
+const realUpdates = () =>
+  (config.updates || [])
+    .filter((u) => u && u.date && (u.en || u.es))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const hasUpdatesPage = (lang) => realUpdates().some((u) => u[lang]);
+
+/** Generic page shell for sub-pages (same look, header and footer as the home page). */
+function shell(lang, { path, title, description, image, alternates, body, graph }) {
+  const c = content[lang];
+  const url = SITE + path;
+  const ogImage = image ? SITE + asset(image) : SITE + asset(ogFile(lang));
+  const altLinks = Object.entries(alternates)
+    .map(([l, p]) => `<link rel="alternate" hreflang="${content[l].htmlLang}" href="${SITE + p}">`)
+    .concat(alternates[DEFAULT_LANG] ? [`<link rel="alternate" hreflang="x-default" href="${SITE + alternates[DEFAULT_LANG]}">`] : [])
+    .join('\n  ');
+  const langSwitch = LANGS.map((l) => {
+    const href = alternates[l] || content[l].path;
+    return `<a href="${href}" hreflang="${content[l].htmlLang}" lang="${content[l].htmlLang}"${l === lang ? ' aria-current="page"' : ''} title="${esc(content[l].langName)}">${content[l].langShort}</a>`;
+  }).join('');
+  const home = c.path;
+  return `<!DOCTYPE html>
+<!-- GENERATED FILE — do not edit by hand. Edit src/ and run: npm run generate -->
+<html lang="${c.htmlLang}" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0A0A0C">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="${url}">
+  ${altLinks}
+  <link rel="icon" href="${asset('assets/favicon.svg')}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="${asset('assets/apple-touch-icon.png')}">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Al-Meow Palace">
+  <meta property="og:url" content="${url}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:locale" content="${c.ogLocale}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="${asset('styles.css')}">
+  <script defer src="${asset('app.js')}"></script>
+  <script type="application/ld+json">
+${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c')}
+  </script>
+  <script type="application/json" id="page-data">${JSON.stringify({ lang, locale: c.numberLocale, currency: c.currency, url, shareText: c.share.message, ui: c.ui }).replace(/</g, '\\u003c')}</script>
+</head>
+<body class="subpage">
+  <a class="skip-link" href="#main">${esc(c.ui.skip)}</a>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="${home}" class="brand" aria-label="${esc(c.ui.homeLabel)}"><img src="${asset('assets/palace-logo.svg')}" alt="" width="200" height="54"></a>
+      <div class="header-actions">
+        <div class="lang-switch" aria-label="${esc(c.ui.langLabel)}" role="group">${langSwitch}</div>
+        <a class="btn btn-gold btn-sm" href="${home}#donate">${esc(c.nav.cta)} <span aria-hidden="true">🐾</span></a>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+${body}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p class="footer-disclosure">${md(c.transparency.disclosure)}</p>
+      <p>© ${YEAR} ${esc(c.footer.rights)} · <a href="${home}">Al-Meow Palace</a></p>
+    </div>
+  </footer>
+  <div class="sticky-donate is-visible" id="sticky-donate">
+    <span>${esc(c.ui.stickyText.replace('3', String(VACANT || 3)))}</span>
+    <a class="btn btn-gold btn-sm" href="${home}#donate">${esc(c.ui.stickyCta)} 🐾</a>
+  </div>
+</body>
+</html>
+`;
+}
+
+function breadcrumbs(lang, items) {
+  const html = `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${items
+    .map((it, i) => (i === items.length - 1 ? `<li aria-current="page">${esc(it.name)}</li>` : `<li><a href="${it.path}">${esc(it.name)}</a></li>`))
+    .join('')}</ol></nav>`;
+  const ld = {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: SITE + it.path })),
+  };
+  return { html, ld };
+}
+
+function renderCatPage(lang, cat) {
+  const c = content[lang];
+  const p = c.catPage;
+  const t = c.cats.items[cat.id];
+  const path = catPath(lang, cat.id);
+  const alternates = Object.fromEntries(LANGS.filter((l) => hasCatPage(l, cat)).map((l) => [l, catPath(l, cat.id)]));
+  const crumbs = breadcrumbs(lang, [
+    { name: p.home, path: c.path },
+    { name: c.cats.title, path: `${c.path}#cats` },
+    { name: t.name, path },
+  ]);
+  const others = config.cats
+    .filter((x) => x.id !== cat.id)
+    .map((x) => {
+      const o = c.cats.items[x.id];
+      const href = hasCatPage(lang, x) ? catPath(lang, x.id) : `${c.path}#cats`;
+      return `<li><a class="other-cat" href="${href}"><img src="${asset(x.photo || x.svg)}" alt="" width="96" height="96" loading="lazy" decoding="async"><span>${esc(o.name)}</span></a></li>`;
+    })
+    .join('');
+  const body = `
+    <article class="section container narrow cat-page">
+      ${crumbs.html}
+      <p class="kicker">${esc(t.role)}</p>
+      <h1 class="section-title">${esc(fill(p.h1, { name: t.name }))}</h1>
+      <figure class="cat-page-photo">
+        <img src="${asset(cat.photo)}" alt="${esc(t.alt)}" width="1200" height="900" fetchpriority="high" decoding="async">
+      </figure>
+      ${t.story.map((s) => `<p>${md(s)}</p>`).join('\n      ')}
+      <p class="cat-needs"><span class="cat-needs-label">${esc(c.cats.needsLabel)}:</span> ${t.needs.map((n) => `<span class="chip">${esc(n)}</span>`).join(' ')}</p>
+      <div class="after-card">
+        <h2>${esc(fill(p.helpTitle, { name: t.name }))}</h2>
+        <p>${md(p.helpText)}</p>
+        <a class="btn btn-gold btn-lg" href="${c.path}#donate">${esc(c.nav.cta)} <span aria-hidden="true">🐾</span></a>
+      </div>
+      <h2 class="others-title">${esc(p.others)}</h2>
+      <ul class="other-cats">${others}</ul>
+    </article>`;
+  const url = SITE + path;
+  return shell(lang, {
+    path,
+    title: fill(p.title, { name: t.name }),
+    description: fill(p.description, { name: t.name, bio: plain(t.bio).slice(0, 110) }),
+    image: cat.photo,
+    alternates,
+    body,
+    graph: [
+      { '@type': 'WebPage', '@id': `${url}#webpage`, url, name: fill(p.title, { name: t.name }), inLanguage: c.htmlLang, isPartOf: { '@id': `${SITE}/#website` }, primaryImageOfPage: { '@type': 'ImageObject', url: SITE + asset(cat.photo) }, dateModified: TODAY },
+      crumbs.ld,
+    ],
+  });
+}
+
+function renderUpdatesPage(lang) {
+  const c = content[lang];
+  const p = c.updatesPage;
+  const ups = realUpdates().filter((u) => u[lang]);
+  const alternates = Object.fromEntries(LANGS.filter(hasUpdatesPage).map((l) => [l, content[l].updatesPage.path]));
+  const crumbs = breadcrumbs(lang, [
+    { name: c.catPage.home, path: c.path },
+    { name: p.h1, path: p.path },
+  ]);
+  const items = ups
+    .map(
+      (u) => `
+        <li class="update" id="u-${esc(u.date)}">
+          <time datetime="${esc(u.date)}">${formatDate(u.date, c)}</time>
+          ${u.image ? `<img src="${asset(u.image)}" alt="" width="640" height="480" loading="lazy" decoding="async">` : ''}
+          <p>${md(u[lang])}</p>
+        </li>`
+    )
+    .join('');
+  const body = `
+    <section class="section container narrow">
+      ${crumbs.html}
+      <h1 class="section-title">${esc(p.h1)}</h1>
+      <p class="section-sub">${md(p.intro)}</p>
+      <ol class="updates-list">${items}
+      </ol>
+      <div class="after-card">
+        <h2>${esc(p.ctaTitle)}</h2>
+        <a class="btn btn-gold btn-lg" href="${c.path}#donate">${esc(c.nav.cta)} <span aria-hidden="true">🐾</span></a>
+      </div>
+    </section>`;
+  const url = SITE + p.path;
+  return shell(lang, {
+    path: p.path,
+    title: p.title,
+    description: p.description,
+    image: ups.find((u) => u.image)?.image,
+    alternates,
+    body,
+    graph: [
+      { '@type': 'CollectionPage', '@id': `${url}#webpage`, url, name: p.title, inLanguage: c.htmlLang, isPartOf: { '@id': `${SITE}/#website` }, dateModified: ups[0].date },
+      crumbs.ld,
+    ],
+  });
+}
+
+function renderLlms() {
+  const c = content[DEFAULT_LANG];
+  const lines = [
+    '# Al-Meow Palace',
+    '',
+    `> ${plain(c.meta.description)}`,
+    '',
+    plain(c.transparency.disclosure),
+    '',
+    '## Pages',
+    ...LANGS.map((l) => `- [${content[l].langName}](${pageUrl(l)}): ${plain(content[l].meta.title)}`),
+    ...LANGS.filter(hasUpdatesPage).map((l) => `- [${content[l].updatesPage.h1}](${SITE + content[l].updatesPage.path})`),
+    ...config.cats.flatMap((cat) => LANGS.filter((l) => hasCatPage(l, cat)).map((l) => `- [${content[l].cats.items[cat.id].name}](${SITE + catPath(l, cat.id)})`)),
+    '',
+    '## The cats',
+    ...config.cats.map((cat) => `- ${c.cats.items[cat.id].name} (${c.cats.items[cat.id].role}): ${plain(c.cats.items[cat.id].bio)}`),
+    '',
+    '## How to donate',
+    `- PayPal: ${config.payments.paypal.email}`,
+    `- USDT (TRC20): ${config.payments.usdt.address}`,
+    `- Bitcoin: ${config.payments.btc.address}`,
+    `- Contact: ${config.contact.email}`,
+    '',
+  ];
+  return lines.join('\n');
+}
+
 function shareLinks(c) {
   const url = pageUrl(c.lang);
   const text = c.share.message;
@@ -459,6 +691,7 @@ function jsonLd(c) {
       name: config.payments.holder,
       description: c.story.signatureRole,
       address: { '@type': 'PostalAddress', addressLocality: config.contact.city, addressCountry: config.contact.country },
+      ...(config.caretaker?.photo ? { image: SITE + asset(config.caretaker.photo) } : {}),
       ...(sameAs.length ? { sameAs } : {}),
     },
     {
@@ -677,6 +910,7 @@ ${thronesBlock(c)}
           <h2 class="section-title" id="story-title">${esc(c.story.title)}</h2>
           ${c.story.paragraphs.map((p) => `<p>${md(p)}</p>`).join('\n          ')}
           <blockquote class="story-quote"><p>${md(c.story.quote)}</p></blockquote>
+          ${config.caretaker?.photo ? `<figure class="caretaker"><img src="${asset(config.caretaker.photo)}" alt="${esc(c.story.photoAlt)}" width="160" height="160" loading="lazy" decoding="async"></figure>` : ''}
           <p class="story-sign"><strong>${esc(c.story.signature)}</strong><span>${esc(c.story.signatureRole)}</span></p>
         </article>
       </div>
@@ -759,7 +993,8 @@ ${thronesBlock(c)}
         </div>
         <aside class="disclosure" aria-label="${esc(c.transparency.disclosureTitle)}">
           <strong>${esc(c.transparency.disclosureTitle)}:</strong> ${md(c.transparency.disclosure)}
-        </aside>${updatesBlock(c)}
+        </aside>${updatesBlock(c)}${hasUpdatesPage(c.lang) ? `
+        <p class="text-center"><a class="btn btn-outline btn-sm" href="${c.updatesPage.path}">${esc(c.updatesPage.seeAll)}</a></p>` : ''}
       </div>
     </section>
 
@@ -818,7 +1053,7 @@ ${thronesBlock(c)}
     </div>
     <div class="container footer-bottom">
       <p class="footer-disclosure">${md(c.transparency.disclosure)}</p>
-      <p>© ${YEAR} ${esc(c.footer.rights)}</p>
+      <p>© ${YEAR} ${esc(c.footer.rights)} · ${esc(c.footer.updated)} <time datetime="${TODAY}">${formatDate(TODAY, c)}</time></p>
       <p class="footer-joke">${esc(c.footer.joke)}</p>
     </div>
   </footer>
@@ -861,18 +1096,35 @@ function render404() {
 `;
 }
 
+/** Every generated page: [{ alternates: {lang: path}, image }] */
+function allPages() {
+  const pages = [{ alternates: Object.fromEntries(LANGS.map((l) => [l, content[l].path])), image: (l) => ogFile(l) }];
+  for (const cat of config.cats) {
+    const alts = Object.fromEntries(LANGS.filter((l) => hasCatPage(l, cat)).map((l) => [l, catPath(l, cat.id)]));
+    if (Object.keys(alts).length) pages.push({ alternates: alts, image: () => cat.photo });
+  }
+  const upAlts = Object.fromEntries(LANGS.filter(hasUpdatesPage).map((l) => [l, content[l].updatesPage.path]));
+  if (Object.keys(upAlts).length) pages.push({ alternates: upAlts, image: () => realUpdates().find((u) => u.image)?.image });
+  return pages;
+}
 function renderSitemap() {
-  const alts = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${content[l].htmlLang}" href="${pageUrl(l)}"/>`)
-    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl(DEFAULT_LANG)}"/>`)
-    .join('\n');
-  const urls = LANGS.map(
-    (l) => `  <url>
-    <loc>${pageUrl(l)}</loc>
+  const urls = allPages()
+    .flatMap(({ alternates, image }) => {
+      const alts = Object.entries(alternates)
+        .map(([l, p]) => `    <xhtml:link rel="alternate" hreflang="${content[l].htmlLang}" href="${SITE + p}"/>`)
+        .concat(alternates[DEFAULT_LANG] ? [`    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE + alternates[DEFAULT_LANG]}"/>`] : [])
+        .join('\n');
+      return Object.entries(alternates).map(([l, p]) => {
+        const img = image(l);
+        return `  <url>
+    <loc>${SITE + p}</loc>
     <lastmod>${TODAY}</lastmod>
-${alts}
-    <image:image><image:loc>${SITE}${asset(ogFile(l))}</image:loc></image:image>
-  </url>`
-  ).join('\n');
+${alts}${img ? `
+    <image:image><image:loc>${SITE}${asset(img)}</image:loc></image:image>` : ''}
+  </url>`;
+      });
+    })
+    .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls}
@@ -911,6 +1163,10 @@ function out(path, data) {
 }
 
 console.log('Building Al-Meow Palace…');
+// Remove previously generated sub-pages so deleted cats/updates never linger online.
+for (const lang of LANGS) {
+  for (const dir of [content[lang].catPage.base, content[lang].updatesPage.path]) rmSync(join(ROOT, dir.replace(/^\//, '')), { recursive: true, force: true });
+}
 for (const lang of LANGS) {
   const c = content[lang];
   const p = c.path === '/' ? 'index.html' : `${c.path.replace(/^\//, '')}index.html`;
@@ -918,6 +1174,17 @@ for (const lang of LANGS) {
   if (c.meta.title.length > 60) warnings.push(`[${lang}] title tiene ${c.meta.title.length} caracteres (ideal ≤ 60)`);
   if (c.meta.description.length > 160) warnings.push(`[${lang}] description tiene ${c.meta.description.length} caracteres (ideal ≤ 160)`);
 }
+for (const lang of LANGS) {
+  for (const cat of config.cats) {
+    if (hasCatPage(lang, cat)) out(`${catPath(lang, cat.id).replace(/^\//, '')}index.html`, renderCatPage(lang, cat));
+    else if (cat.photo && !content[lang].cats.items[cat.id]?.story?.length) {
+      warnings.push(`[${lang}] ${cat.id}: tiene foto; agrega "story" (≥ ${MIN_STORY_WORDS} palabras) en ${lang}.json para crear su página propia.`);
+    }
+  }
+  if (hasUpdatesPage(lang)) out(`${content[lang].updatesPage.path.replace(/^\//, '')}index.html`, renderUpdatesPage(lang));
+}
+out('llms.txt', renderLlms());
+if (/^[a-f0-9]{32}$/.test(config.indexNowKey || '')) out(`${config.indexNowKey}.txt`, config.indexNowKey);
 out('404.html', render404());
 out('sitemap.xml', renderSitemap());
 out('site.webmanifest', renderManifest());

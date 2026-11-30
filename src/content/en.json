@@ -150,7 +150,8 @@
     ],
     "quote": "“Thank you for being the protector their lives need.”",
     "signature": "Mr. Gean",
-    "signatureRole": "Caretaker of the 9 cats and creator of Al-Meow Palace"
+    "signatureRole": "Caretaker of the 9 cats and creator of Al-Meow Palace",
+    "photoAlt": "Mr. Gean with the rescued cats"
   },
   "impact": {
     "kicker": "Your impact",
@@ -334,7 +335,8 @@
     "contactTitle": "Contact",
     "followTitle": "Follow us",
     "rights": "Al-Meow Palace · An initiative by Mr. Gean · Lima, Peru",
-    "joke": "No cat was forced to wear solid-gold crowns during the making of this website."
+    "joke": "No cat was forced to wear solid-gold crowns during the making of this website.",
+    "updated": "Updated"
   },
   "thrones": {
     "kicker": "The Throne Room",
@@ -367,5 +369,24 @@
     },
     "note": "Thrones and the Wall of Honor are updated by hand after each donation is confirmed, and only with the donor’s permission.",
     "subtitleEmpty": "Right now every throne is waiting for someone worthy."
+  },
+  "catPage": {
+    "base": "/cats/",
+    "home": "Home",
+    "title": "{name}, a rescued cat in Lima, Peru | Al-Meow Palace",
+    "description": "Meet {name}: {bio}… Help this rescued cat and the 5 newborn kittens.",
+    "h1": "Meet {name}",
+    "helpTitle": "Help {name} and the whole family",
+    "helpText": "Every gift buys food, kitten milk and vet care for all 9 cats. Top patrons take a royal throne 👑.",
+    "others": "Meet the rest of the family"
+  },
+  "updatesPage": {
+    "path": "/updates/",
+    "title": "Cat updates: news from the 9 rescued cats | Al-Meow Palace",
+    "description": "Dated news, photos and milestones from Naranjosa, her 5 newborn kittens, Gatito, Tomy and Manchas in Lima, Peru.",
+    "h1": "Cat updates",
+    "intro": "Real, dated news from the palace: how the kittens are growing, vet visits and what your gifts paid for.",
+    "ctaTitle": "Want to be part of the next update?",
+    "seeAll": "See all updates"
   }
 }
