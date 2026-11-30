@@ -9,7 +9,7 @@
  * Every language is a real, crawlable HTML page (no client-side translation),
  * which is what search engines need to index and rank each version.
  *
- * Usage: npm run build   (or: node scripts/build.mjs)
+ * Usage: npm run generate   (or: node scripts/build.mjs)
  */
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -532,7 +532,7 @@ function renderPage(lang) {
   const social = socialLinks();
 
   return `<!DOCTYPE html>
-<!-- GENERATED FILE — do not edit by hand. Edit src/ and run: npm run build -->
+<!-- GENERATED FILE — do not edit by hand. Edit src/ and run: npm run generate -->
 <html lang="${c.htmlLang}" class="no-js">
 <head>
   <meta charset="UTF-8">

@@ -1,5 +1,5 @@
 {
-  "_README": "Edita SOLO datos reales aquí y luego ejecuta: npm run build. Todo lo que esté vacío o en null se oculta automáticamente en la web.",
+  "_README": "Edita SOLO datos reales aquí y luego ejecuta: npm run generate. Todo lo que esté vacío o en null se oculta automáticamente en la web.",
   "siteUrl": "https://gatitosmiau.vercel.app",
   "googleSiteVerification": "lhPPSn-pB9jP4mPBlKM7Kig3xuQc3q79cfcd04RInSI",
   "usdToPen": 3.7,

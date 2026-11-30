@@ -24,7 +24,7 @@ Todo se edita en `src/` y se genera con un comando:
 Luego:
 
 ```bash
-npm run build   # regenera index.html, en/index.html, 404.html, sitemap.xml
+npm run generate   # regenera index.html, en/index.html, 404.html, sitemap.xml
 npm run dev     # build + vista previa en http://localhost:4173
 ```
 
@@ -47,7 +47,7 @@ Lo que está vacío (`[]` o `null`) se oculta solo. Los ejemplos de formato est�
 
 ## 🚀 Despliegue
 
-Vercel sirve los archivos estáticos de la raíz. Haz `npm run build`, commit y push.
+Vercel sirve los archivos estáticos de la raíz. Haz `npm run generate`, commit y push.
 
 ## 👑 Tronos 3D y Mecenas Fundador
 
