@@ -1,0 +1,371 @@
+{
+  "lang": "en",
+  "htmlLang": "en",
+  "path": "/",
+  "ogLocale": "en_US",
+  "currency": "USD",
+  "currencySymbol": "US$",
+  "numberLocale": "en-US",
+  "langName": "English",
+  "langShort": "EN",
+  "meta": {
+    "title": "Help 9 Rescued Cats & 5 Newborn Kittens | Al-Meow Palace",
+    "description": "9 rescued cats in Lima, Peru (5 are newborn kittens) need food, vet care and a sanctuary. Donate via PayPal, card or crypto and claim a royal throne.",
+    "ogTitle": "3 thrones are empty. 9 rescued cats need a hero. 👑🐾",
+    "ogDescription": "Feed 5 newborn kittens and their family, become the Founding Patron, or claim the Golden Throne. A fake palace for very real cats.",
+    "ogImageAlt": "Al-Meow Palace: help 9 rescued cats and 5 newborn kittens. Donate via PayPal or crypto."
+  },
+  "ui": {
+    "navLabel": "Main navigation",
+    "skip": "Skip to content",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "langLabel": "Language",
+    "homeLabel": "Al-Meow Palace, home",
+    "copy": "Copy",
+    "copied": "Copied",
+    "toastCopied": "Copied! Thank you for helping 🐾",
+    "toastCopyFail": "Couldn't copy. Please select the text and copy it manually.",
+    "toastLinkCopied": "Link copied! Paste it anywhere 🐾",
+    "stickyText": "👑 3 thrones are still empty",
+    "stickyCta": "Donate",
+    "langSuggest": "¿Prefieres leer esta página en español?",
+    "langSuggestCta": "Ver en español",
+    "langSuggestClose": "Close",
+    "stickyTextOne": "👑 1 throne is still empty",
+    "stickyTextNone": "👑 Can you dethrone a Sheikh?"
+  },
+  "nav": {
+    "thrones": "Thrones",
+    "cats": "The 9 cats",
+    "impact": "Your impact",
+    "donate": "Donate",
+    "transparency": "Transparency",
+    "faq": "FAQ",
+    "cta": "Donate"
+  },
+  "hero": {
+    "eyebrow": "Real rescue · Lima, Peru",
+    "kicker": "Al-Meow Palace — a fake palace for very real cats",
+    "title": "Help 9 rescued cats & 5 newborn kittens",
+    "lead": "Naranjosa just gave birth to **5 kittens**. Mr. Gean rescued her, Gatito, Tomy and Manchas, and cares for all nine every single day. Your gift pays for food, kitten milk and the vet — and the most generous patrons **take a royal throne**.",
+    "ctaPrimary": "Donate now",
+    "ctaSecondary": "See the thrones 👑",
+    "hooks": [
+      {
+        "icon": "🍼",
+        "title": "For the kittens",
+        "text": "5 newborns depend on their mom — and on you."
+      },
+      {
+        "icon": "🥇",
+        "title": "Be the first",
+        "text": "The first donor becomes Founding Patron. Forever."
+      },
+      {
+        "icon": "👑",
+        "title": "Claim a throne",
+        "text": "Top patrons get a throne and a crowned 3D avatar."
+      }
+    ],
+    "imageAlt": "Illustration of Naranjosa's litter of 5 newborn kittens sleeping in a nest"
+  },
+  "urgent": {
+    "title": "Why now?",
+    "text": "The first weeks of life are the most fragile for the 5 kittens: they need a well-fed mother, warmth, special milk and vet check-ups. This is exactly when every gift matters most."
+  },
+  "cats": {
+    "kicker": "The royal family",
+    "title": "Meet the 9 cats",
+    "subtitle": "4 rescued cats plus Naranjosa's litter of 5 newborns. The royal titles are a joke; the love (and the vet bills) are very real.",
+    "needsLabel": "Needs",
+    "cta": "Help",
+    "ctaCamada": "Help the litter",
+    "items": {
+      "gatito": {
+        "name": "Gatito",
+        "role": "The Serene Matriarch · adult female",
+        "badge": "👑 Matriarch",
+        "bio": "The calm heart of the palace. Rescued from hard times, she now watches over everyone and demands cuddles with absolute distinction.",
+        "needs": [
+          "Quality food",
+          "Vet check-ups"
+        ],
+        "alt": "Illustration of Gatito, an adult female cat, wearing a golden turban"
+      },
+      "naranjosa": {
+        "name": "Naranjosa",
+        "role": "The Queen Mother · adult female",
+        "badge": "💎 Queen Mother",
+        "bio": "She just gave birth to 5 kittens and nurses them day and night. To make enough milk she needs high-energy food and post-birth check-ups.",
+        "needs": [
+          "High-energy food",
+          "Post-birth check-up"
+        ],
+        "alt": "Illustration of Naranjosa, an orange cat, wearing a golden collar"
+      },
+      "tomy": {
+        "name": "Tomy",
+        "role": "The Explorer Prince · young male",
+        "badge": "⚡ Explorer",
+        "bio": "A bolt of energy. He inspects every cushion and shelf and practices friendly ambushes on anyone who walks by.",
+        "needs": [
+          "Vaccines",
+          "Deworming"
+        ],
+        "alt": "Illustration of Tomy, a young cat, wearing a head scarf"
+      },
+      "manchas": {
+        "name": "Manchas",
+        "role": "The Little Guardian · young male",
+        "badge": "✨ Guardian",
+        "bio": "Known for his dark spots. Loyal and noble: he always sleeps next to his mother and the litter, as if standing guard.",
+        "needs": [
+          "Vaccines",
+          "Deworming"
+        ],
+        "alt": "Illustration of Manchas, a spotted young cat, wearing a golden tiara"
+      },
+      "camada": {
+        "name": "The Litter: 5 newborns",
+        "role": "The sanctuary's future · 5 nursing kittens",
+        "badge": "🍼 5 newborns",
+        "bio": "Naranjosa's 5 babies. They still depend completely on their mother: they need warmth, supplementary kitten milk and their first vaccines and deworming.",
+        "needs": [
+          "Kitten milk",
+          "Warmth",
+          "First vaccines"
+        ],
+        "alt": "Illustration of Naranjosa's 5 newborn kittens in their nest"
+      }
+    }
+  },
+  "story": {
+    "kicker": "The story",
+    "title": "A message from Mr. Gean",
+    "paragraphs": [
+      "“These 9 cats are **my family and my whole life**. Gatito is our serene matriarch; Naranjosa is the brave mother who just brought 5 babies into the world who depend completely on us; and Tomy and Manchas fill the house with curiosity and joy.”",
+      "“Caring for 9 cats —vaccines, special milk, vet check-ups and good food— is far more than I can afford alone. Every gift secures their well-being today and lets me keep dedicating myself to protecting them.”",
+      "“And there is a bigger dream: **building a fund for a Sanctuary Farm**, a safe piece of land where these 9 cats and many others rescued from the streets can run, climb trees and grow old in peace, far from traffic and abandonment.”"
+    ],
+    "quote": "“Thank you for being the protector their lives need.”",
+    "signature": "Mr. Gean",
+    "signatureRole": "Caretaker of the 9 cats and creator of Al-Meow Palace"
+  },
+  "impact": {
+    "kicker": "Your impact",
+    "title": "What does your gift do?",
+    "subtitle": "Pick an amount and unlock your noble title 👑. The titles are a joke; the impact is not.",
+    "legend": "Choose a donation amount",
+    "resultLabel": "Your title:",
+    "cta": "Donate",
+    "note": "Approximate amounts based on reference prices in Lima, Peru, where your dollar goes a long way. Any amount helps.",
+    "tiers": [
+      {
+        "amount": 10,
+        "title": "Squire of the Food Bowl",
+        "impact": "About 3 days of food for all 9 cats"
+      },
+      {
+        "amount": 25,
+        "title": "Knight of the Bottle",
+        "impact": "Supplementary kitten milk for the 5 newborns"
+      },
+      {
+        "amount": 50,
+        "title": "Noble of Good Health",
+        "impact": "Vaccines or deworming for several cats"
+      },
+      {
+        "amount": 100,
+        "title": "Emir of Compassion",
+        "impact": "A spay/neuter surgery or an emergency vet visit"
+      },
+      {
+        "amount": 250,
+        "title": "Grand Vizier",
+        "impact": "About a month of food and litter for all 9 cats · Bronze Throne level"
+      },
+      {
+        "amount": 500,
+        "title": "Sultan of the Sanctuary",
+        "impact": "Months of food plus vet care · Silver Throne level"
+      },
+      {
+        "amount": 1000,
+        "title": "Grand Sheikh",
+        "impact": "Full care for months and a real start on the Sanctuary Farm fund · Golden Throne level"
+      }
+    ],
+    "defaultTier": 2
+  },
+  "progress": {
+    "title": "This month's goal",
+    "raisedOf": "raised of",
+    "updated": "Updated on"
+  },
+  "donate": {
+    "kicker": "The Vault",
+    "title": "How to donate",
+    "subtitle": "Donate from the US or anywhere in the world in under a minute. Everything goes directly to Mr. Gean, the cats’ caretaker.",
+    "order": [
+      "paypal",
+      "card",
+      "crypto",
+      "bcp"
+    ],
+    "holderLabel": "Account holder",
+    "bcp": {
+      "title": "Bank transfer (Peru)",
+      "sub": "From Peru · savings accounts in soles (PEN)",
+      "accountLabel": "Account {n} · Account number",
+      "cciLabel": "Account {n} · CCI (from other banks)",
+      "note": "If you transfer from another Peruvian bank, use the CCI."
+    },
+    "paypal": {
+      "title": "PayPal",
+      "sub": "Any country · PayPal balance or credit/debit card",
+      "emailLabel": "PayPal email",
+      "button": "Donate with PayPal",
+      "note": "PayPal usually lets you pay with a card even without a PayPal account. PayPal may deduct a fee."
+    },
+    "crypto": {
+      "title": "Crypto",
+      "sub": "USDT (TRC20) · Bitcoin (BTC) — ideal for large gifts",
+      "tabsLabel": "Choose a cryptocurrency",
+      "addressLabel": "Address",
+      "networkLabel": "Network",
+      "qrAlt": "QR code for Mr. Gean's {coin} address",
+      "usdtWarning": "Send USDT only on the Tron (TRC20) network. Any other network = lost funds.",
+      "btcWarning": "Send only native Bitcoin (BTC) to this address."
+    },
+    "after": {
+      "title": "Already donated? Thank you so much!",
+      "text": "Email us to confirm your gift. Tell us the name (or nickname) and flag you want on the Wall of Honor — and, if you’re a top patron, on your throne.",
+      "button": "Tell us you donated",
+      "emailSubject": "I donated to Al-Meow Palace 🐾",
+      "emailBody": "Hi Mr. Gean!\n\nI just donated to help the 9 cats.\n\n- Amount and method:\n- Show me on the Wall of Honor / Thrones? (yes / no):\n- Name or nickname:\n- Country (for the flag):\n- Favorite color for my cat avatar (optional):\n\nMy receipt is attached. Hugs to the kittens!"
+    },
+    "card": {
+      "title": "Card",
+      "sub": "Credit or debit card",
+      "button": "Donate by card"
+    }
+  },
+  "wall": {
+    "kicker": "Wall of Honor",
+    "title": "People who already helped",
+    "empty": "The names of donors who want to be listed will appear here. The first spot on the wall is waiting for you 👑",
+    "emptyCta": "Be the first",
+    "note": "We only publish confirmed donations, with the donor's permission.",
+    "colName": "Name",
+    "colTitle": "Title",
+    "colAmount": "Gift",
+    "colDate": "Date"
+  },
+  "transparency": {
+    "kicker": "Transparency",
+    "title": "Where does your money go?",
+    "items": [
+      "Food and litter for the 9 cats.",
+      "Kitten milk and care for the 5 newborns.",
+      "Vaccines, deworming, spay/neuter surgeries and vet visits.",
+      "Mr. Gean's basic living costs, so he can dedicate himself to their care.",
+      "Anything left over goes to the Sanctuary Farm fund."
+    ],
+    "disclosureTitle": "Important",
+    "disclosure": "Al-Meow Palace is a personal, independent initiative by Mr. Gean in Lima, Peru — not a registered charity or US 501(c)(3). Donations go to his personal accounts and are not tax-deductible.",
+    "costsTitle": "Monthly costs",
+    "costsTotal": "Total",
+    "updatesTitle": "Cat updates"
+  },
+  "share": {
+    "title": "Can't donate? Share",
+    "text": "Sharing is free and helps a lot: one message can reach someone who can donate.",
+    "message": "3 royal thrones are empty and 9 rescued cats (5 newborn kittens!) need a hero 👑🐾",
+    "native": "Share",
+    "copyLink": "Copy link"
+  },
+  "faq": {
+    "kicker": "FAQ",
+    "title": "Everything you want to know",
+    "items": [
+      {
+        "q": "Are the cats real?",
+        "a": "Yes. They are 9 real cats living in Lima, Peru, cared for by Mr. Gean. The palace, the sheikhs and the noble titles are a joke: a cheerful way to ask for help without relying on pity."
+      },
+      {
+        "q": "Can I donate from the United States?",
+        "a": "Yes. PayPal works from the US and almost every country, with your PayPal balance or a credit/debit card. For large gifts you can also use crypto (USDT on TRC20, or Bitcoin)."
+      },
+      {
+        "q": "Is my donation tax-deductible?",
+        "a": "No. Al-Meow Palace is a personal initiative, not a registered charity or 501(c)(3), so donations are not tax-deductible in the US or anywhere else."
+      },
+      {
+        "q": "How do the thrones work?",
+        "a": "The three largest confirmed donations take the Golden, Silver and Bronze thrones, each with a minimum amount. To take an occupied throne, you need to give more than the current holder. After donating, email your receipt and tell us your name or nickname, flag and favorite color for your 3D cat avatar."
+      },
+      {
+        "q": "What is the Founding Patron?",
+        "a": "The very first person to donate — of any amount — becomes Founding Patron of Al-Meow Palace and keeps that title forever, even if others give more later."
+      },
+      {
+        "q": "Where does my donation go?",
+        "a": "To food, litter, kitten milk, vaccines and vet care for the 9 cats, and to Mr. Gean’s basic living costs so he can dedicate himself to them. Anything left over is saved for the Sanctuary Farm fund."
+      },
+      {
+        "q": "How much should I give?",
+        "a": "Whatever you like. Life in Lima is inexpensive, so even US$10 covers about three days of food for all nine cats. Any amount helps."
+      },
+      {
+        "q": "Can I stay anonymous?",
+        "a": "Of course. We only publish names of donors who ask to be listed. You can also choose a nickname for the wall or your throne."
+      },
+      {
+        "q": "What is the Sanctuary Farm?",
+        "a": "It is Mr. Gean’s long-term dream: a safe piece of land where these 9 cats and others rescued from the streets can live freely, far from traffic and abandonment. It is funded with whatever is left after day-to-day costs."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "A fake palace for 9 very real cats. Independent cat rescue in Lima, Peru.",
+    "navTitle": "Navigation",
+    "contactTitle": "Contact",
+    "followTitle": "Follow us",
+    "rights": "Al-Meow Palace · An initiative by Mr. Gean · Lima, Peru",
+    "joke": "No cat was forced to wear solid-gold crowns during the making of this website."
+  },
+  "thrones": {
+    "kicker": "The Throne Room",
+    "titleEmpty": "3 thrones. 0 kings. (Yet.)",
+    "title": "The Throne Room",
+    "subtitle": "The three most generous patrons sit on the thrones — with their name, flag and their own crowned 3D cat avatar, shown to every visitor.",
+    "names": [
+      "The Golden Throne",
+      "The Silver Throne",
+      "The Bronze Throne"
+    ],
+    "ranks": [
+      "Grand Sheikh",
+      "Sultan",
+      "Grand Vizier"
+    ],
+    "vacant": "Vacant",
+    "claimFrom": "Claim it from {amount}",
+    "beatIt": "Take it with more than {amount}",
+    "heldBy": "Held by",
+    "claimCta": "Claim this throne",
+    "hint": "Drag to look around · tap a throne",
+    "you": "YOU?",
+    "founding": {
+      "titleOpen": "The Founding Patron title is still available",
+      "textOpen": "The very first person to donate — any amount — becomes the Founding Patron of Al-Meow Palace. Forever. There can only be one.",
+      "titleTaken": "Founding Patron",
+      "textTaken": "{name} was the first to believe in the palace. That title is theirs forever.",
+      "cta": "Become the first"
+    },
+    "note": "Thrones and the Wall of Honor are updated by hand after each donation is confirmed, and only with the donor’s permission.",
+    "subtitleEmpty": "Right now every throne is waiting for someone worthy."
+  }
+}

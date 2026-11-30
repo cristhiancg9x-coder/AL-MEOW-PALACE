@@ -1,44 +1,58 @@
-# 🏰 Al-Meow Palace — El Trono de los Jeques & Santuario Real Felino
+# 🏰 Al-Meow Palace
 
-> **Plataforma filantrópica de ultra-lujo con estética de Dubái para el cuidado de 9 felinos de la realeza y la fundación de una Finca Santuario.**  
-> *Creado & Liderado por **Mr. Gean**.*
+> Un palacio de mentira para 9 gatos de verdad.
+> Web de donaciones para Gatito, Naranjosa, Tomy, Manchas y los 5 recién nacidos, rescatados por **Mr. Gean** en Lima, Perú.
 
----
-
-## ✨ Características Principales
-
-- **🏛️ Estética de Ultra-Lujo (Dubai Style):** Paleta obsidiana profundo, oro metálico (`#D4AF37`) y acentos verde esmeralda imperial.
-- **🪐 Escena 3D Ultraligera (Three.js):** Joya facetada de oro procedural (`IcosahedronGeometry`), anillo orbital doble y campo de polvo estelar de 300 partículas con iluminación cinematográfica de 4 fuentes y parallax suave con el mouse.
-- **🌐 Sistema Multi-Idioma (i18n & RTL):** Soporte completo para **Árabe (`ar`)** con cambio dinámico de dirección de texto (`dir="rtl"`), **Inglés (`en`)** y **Español (`es`)**.
-- **🐾 La Familia Felina Real (9 Vidas):** Tarjetas interactivas con *Gatito* (La Matriarca Serena), *Naranjosa* (La Reina Madre Valiente), *Tomy* (El Príncipe Explorador), *Manchas* (El Pequeño Guardián) y *La Camada Real* (los 5 recién nacidos).
-- **🏆 Leaderboard & Calculadora de Ego:** Escala de generosidad no lineal desde **$100** hasta **$1,000,000 USD** (*Noble Patrocinador*, *Emir de la Compasión*, *Sultán Fundador* y *Gran Jeque Inmortal*).
-- **💳 Bóveda de Tributos Multi-Canal:**
-  - **Cripto / Web3 VIP:** USDT (TRC20 / BEP20), Bitcoin nativo (BTC) y Binance Pay (0% comisión).
-  - **PayPal Internacional:** Pago rápido en USD.
-  - **Transferencia Internacional (Wire Transfer):** BCP en Dólares con código SWIFT/BIC y CCI.
-  - **Donaciones Locales (Perú):** Acordeón discreto para Yape y BCP Soles.
-- **🔍 SEO Técnico & Social Sharing:** Metadatos OpenGraph (1200x630), Twitter Cards, `robots.txt`, `sitemap.xml` y Schema.org JSON-LD (`@graph` con `WebSite`, `Person` y `DonateAction`).
+🇺🇸 https://gatitosmiau.vercel.app (inglés, principal) · 🇪🇸 https://gatitosmiau.vercel.app/es/
 
 ---
 
-## 🛠️ Stack Tecnológico
+## ✏️ Cómo actualizar la web (sin tocar HTML)
 
-- **Frontend:** HTML5 semántico, CSS3 Vanilla (variables, grid, flexbox, animaciones CSS).
-- **Interactividad & 3D:** JavaScript Vanilla (ES6+), Three.js r128 (vía CDN asíncrono).
-- **Tipografías:** *Cinzel* (títulos de lujo), *Cairo* (árabe y modernidad), *Plus Jakarta Sans* (lectura limpia).
-- **Despliegue:** Optimizado para Vercel, Netlify o GitHub Pages.
+Todo se edita en `src/` y se genera con un comando:
+
+| Quiero cambiar…                                   | Archivo                          |
+|---------------------------------------------------|----------------------------------|
+| Cuentas BCP, PayPal, cripto, correo, redes        | `src/site.config.json`           |
+| Donantes (Muro de Honor, **Tronos 3D** y Mecenas Fundador) | `src/site.config.json` → `donors` |
+| Meta del mes / recaudado (barra de progreso)      | `src/site.config.json` → `fundraising` |
+| Gastos mensuales (transparencia)                  | `src/site.config.json` → `monthlyCosts` |
+| Novedades de los gatos                            | `src/site.config.json` → `updates` |
+| Fotos reales de los gatos                         | `src/site.config.json` → `cats[].photo` |
+| Textos en español / inglés                        | `src/content/es.json`, `src/content/en.json` |
+
+Luego:
+
+```bash
+npm run build   # regenera index.html, en/index.html, 404.html, sitemap.xml
+npm run dev     # build + vista previa en http://localhost:4173
+```
+
+> ⚠️ `index.html`, `en/index.html`, `404.html`, `sitemap.xml` y `site.webmanifest` son **generados**: no los edites a mano.
+
+Lo que está vacío (`[]` o `null`) se oculta solo. Los ejemplos de formato están en las claves `_…Example` del config.
+
+**Regla de oro:** publica solo datos reales. Donantes solo con su permiso, cifras solo si son verdaderas.
 
 ---
 
-## 🚀 Despliegue Rápido
+## 🧱 Cómo está hecho
 
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/cristhiancg9x-coder/AL-MEOW-PALACE.git
-   ```
-2. Abre `index.html` en cualquier navegador web moderno o sírvelo con una extensión de servidor local (ej. Live Server).
-3. Para configurar tus propias wallets y cuentas de pago, edita el objeto `PAYMENT_CONFIG` en la cabecera de `app.js`.
+- **HTML estático por idioma** (`/` inglés para EE. UU., `/es/` español), generado por `scripts/build.mjs`, sin dependencias. Cada idioma es una página indexable de verdad, con `hreflang`, `canonical` y Open Graph propios.
+- **SEO:** títulos y descripciones con palabras clave locales; JSON-LD (`WebSite`, `WebPage`, `Person`, `FAQPage`); sitemap con `hreflang` e imágenes; imágenes OG por idioma (1200×630); íconos PNG y `site.webmanifest`.
+- **Rendimiento:** CSS y JS ligeros, assets con hash de versión (`?v=`) y caché de 1 año; Three.js (Sala del Trono) se carga bajo demanda, con SRI, y solo cuando la sección está cerca.
+- **Accesibilidad:** enlace para saltar al contenido, foco visible, pestañas ARIA con teclado, contraste alto, la página funciona sin JavaScript.
+- **Seguridad (Vercel):** CSP, HSTS, `Permissions-Policy`, `X-Frame-Options`.
+- **Conversión:** CTA siempre visible (barra fija en móvil), selector de impacto con títulos nobiliarios de broma, botones para copiar cuentas, “Avisar que doné” con correo pre-llenado, botones para compartir en WhatsApp/Facebook/X/Telegram.
 
----
+## 🚀 Despliegue
 
-© 2026 **Al-Meow Palace** — Creado con devoción por **Mr. Gean** para proteger a los 9 gatos de la realeza y construir su santuario eterno.
+Vercel sirve los archivos estáticos de la raíz. Haz `npm run build`, commit y push.
+
+## 👑 Tronos 3D y Mecenas Fundador
+
+- Cada donante en `donors` puede llevar `avatarColor` (ej. `"#F4A340"`), que es el color de su gato 3D con corona.
+- Los 3 tronos (oro, plata y bronce) se asignan solos a las donaciones más grandes que superen el mínimo de `thrones.minimums` (en USD).
+- El **Mecenas Fundador** es quien tenga la fecha (`date`) más antigua.
+- Sin donantes, los tronos se muestran vacantes con "YOU? / ¿TÚ?". **Nunca agregues donantes inventados.**
+- La escena 3D (Three.js) se carga solo cuando llegas a esa sección. No se carga con ahorro de datos ni en dispositivos sin WebGL. Con "reducir movimiento" se queda quieta.

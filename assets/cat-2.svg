@@ -72,6 +72,6 @@
   <!-- Name Plate -->
   <rect x="75" y="340" width="250" height="42" rx="21" fill="rgba(10, 10, 12, 0.85)" stroke="url(#gold2)" stroke-width="1.5"/>
   <text x="200" y="367" font-family="'Cinzel', serif" font-size="16" font-weight="700" fill="url(#gold2)" text-anchor="middle" letter-spacing="2">
-    PRINCESA CLEO
+    NARANJOSA
   </text>
 </svg>

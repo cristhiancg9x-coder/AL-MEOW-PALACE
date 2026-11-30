@@ -1,0 +1,371 @@
+{
+  "lang": "es",
+  "htmlLang": "es",
+  "path": "/es/",
+  "ogLocale": "es_PE",
+  "currency": "USD",
+  "currencySymbol": "S/",
+  "numberLocale": "es-PE",
+  "langName": "Español",
+  "langShort": "ES",
+  "meta": {
+    "title": "Dona a 9 gatos rescatados y 5 bebés | Al-Meow Palace",
+    "description": "9 gatos rescatados en Lima (5 son recién nacidos) necesitan comida, veterinario y un santuario. Dona por PayPal, tarjeta, cripto o BCP y reclama un trono.",
+    "ogTitle": "Hay 3 tronos vacíos y 9 gatos rescatados necesitan un héroe 👑🐾",
+    "ogDescription": "Alimenta a 5 gatitos recién nacidos y su familia, conviértete en Mecenas Fundador o reclama el Trono de Oro. Un palacio de mentira para gatos de verdad.",
+    "ogImageAlt": "Al-Meow Palace: ayuda a 9 gatos rescatados y 5 recién nacidos en Lima."
+  },
+  "ui": {
+    "navLabel": "Navegación principal",
+    "skip": "Saltar al contenido",
+    "menuOpen": "Abrir menú",
+    "menuClose": "Cerrar menú",
+    "langLabel": "Idioma",
+    "homeLabel": "Al-Meow Palace, inicio",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "toastCopied": "¡Copiado! Gracias por ayudar 🐾",
+    "toastCopyFail": "No se pudo copiar. Selecciona el texto y cópialo manualmente.",
+    "toastLinkCopied": "¡Enlace copiado! Pégalo donde quieras 🐾",
+    "stickyText": "👑 Aún hay 3 tronos vacíos",
+    "stickyCta": "Donar",
+    "langSuggest": "Prefer to read this page in English?",
+    "langSuggestCta": "View in English",
+    "langSuggestClose": "Cerrar",
+    "stickyTextOne": "👑 Aún queda 1 trono vacío",
+    "stickyTextNone": "👑 ¿Te atreves a destronar a un Jeque?"
+  },
+  "nav": {
+    "thrones": "Tronos",
+    "cats": "Los 9 gatos",
+    "impact": "Tu aporte",
+    "donate": "Donar",
+    "transparency": "Transparencia",
+    "faq": "Preguntas",
+    "cta": "Donar"
+  },
+  "hero": {
+    "eyebrow": "Rescate real · Lima, Perú",
+    "kicker": "Al-Meow Palace — un palacio de mentira para gatos de verdad",
+    "title": "Ayuda a 9 gatos rescatados y 5 recién nacidos",
+    "lead": "Naranjosa acaba de tener **5 bebés**. Mr. Gean la rescató a ella, a Gatito, a Tomy y a Manchas, y cuida a los nueve todos los días. Tu aporte paga comida, leche para los gatitos y veterinario — y los mecenas más generosos **ocupan un trono real**.",
+    "ctaPrimary": "Donar ahora",
+    "ctaSecondary": "Ver los tronos 👑",
+    "hooks": [
+      {
+        "icon": "🍼",
+        "title": "Por los gatitos",
+        "text": "5 recién nacidos dependen de su mamá… y de ti."
+      },
+      {
+        "icon": "🥇",
+        "title": "Sé el primero",
+        "text": "Quien done primero será Mecenas Fundador. Para siempre."
+      },
+      {
+        "icon": "👑",
+        "title": "Reclama un trono",
+        "text": "Los mayores mecenas tienen trono y avatar 3D con corona."
+      }
+    ],
+    "imageAlt": "Ilustración de la camada de 5 gatitos recién nacidos de Naranjosa durmiendo en un nido"
+  },
+  "urgent": {
+    "title": "¿Por qué ahora?",
+    "text": "Las primeras semanas de vida de los 5 gatitos son las más delicadas: necesitan una mamá bien alimentada, calor, leche especial y control veterinario. Es justo cuando cada aporte pesa más."
+  },
+  "cats": {
+    "kicker": "La familia real",
+    "title": "Conoce a los 9 gatos",
+    "subtitle": "4 gatos rescatados y la camada de 5 recién nacidos de Naranjosa. Los títulos de realeza son de broma; el cariño (y las cuentas del veterinario) son muy reales.",
+    "needsLabel": "Necesita",
+    "cta": "Ayudar a",
+    "ctaCamada": "Ayudar a la camada",
+    "items": {
+      "gatito": {
+        "name": "Gatito",
+        "role": "La Matriarca Serena · hembra adulta",
+        "badge": "👑 Matriarca",
+        "bio": "El pilar de paz del palacio. Rescatada de tiempos difíciles, hoy vigila a todos con mirada tranquila y exige mimos con absoluta distinción.",
+        "needs": [
+          "Alimento de calidad",
+          "Control veterinario"
+        ],
+        "alt": "Ilustración de Gatito, gata adulta, con turbante dorado"
+      },
+      "naranjosa": {
+        "name": "Naranjosa",
+        "role": "La Reina Madre · hembra adulta",
+        "badge": "💎 Reina Madre",
+        "bio": "Acaba de dar a luz a 5 bebés y los cuida día y noche. Para producir leche suficiente necesita comida de alta energía y chequeos después del parto.",
+        "needs": [
+          "Alimento de alta energía",
+          "Chequeo post-parto"
+        ],
+        "alt": "Ilustración de Naranjosa, gata naranja, con collar dorado"
+      },
+      "tomy": {
+        "name": "Tomy",
+        "role": "El Príncipe Explorador · macho pequeño",
+        "badge": "⚡ Explorador",
+        "bio": "Un rayo de energía. Investiga cada cojín y cada estante, y practica emboscadas amistosas a cualquiera que pase.",
+        "needs": [
+          "Vacunas",
+          "Desparasitación"
+        ],
+        "alt": "Ilustración de Tomy, gatito, con pañuelo en la cabeza"
+      },
+      "manchas": {
+        "name": "Manchas",
+        "role": "El Pequeño Guardián · macho pequeño",
+        "badge": "✨ Guardián",
+        "bio": "Reconocible por sus motas oscuras. Noble y fiel: duerme siempre cerca de su mamá y de la camada, como si montara guardia.",
+        "needs": [
+          "Vacunas",
+          "Desparasitación"
+        ],
+        "alt": "Ilustración de Manchas, gatito con manchas, con tiara dorada"
+      },
+      "camada": {
+        "name": "La Camada: 5 recién nacidos",
+        "role": "El futuro del santuario · 5 bebés lactantes",
+        "badge": "🍼 5 recién nacidos",
+        "bio": "Los 5 hijos de Naranjosa. Todavía dependen por completo de su mamá: necesitan calor, leche maternizada de apoyo y sus primeras vacunas y desparasitaciones.",
+        "needs": [
+          "Leche maternizada",
+          "Calor",
+          "Primeras vacunas"
+        ],
+        "alt": "Ilustración de los 5 gatitos recién nacidos de Naranjosa en su nido"
+      }
+    }
+  },
+  "story": {
+    "kicker": "La historia",
+    "title": "Un mensaje de Mr. Gean",
+    "paragraphs": [
+      "«Estos 9 gatitos son **mi familia y mi vida entera**. Gatito es nuestra matriarca serena; Naranjosa es la mamá valiente que acaba de traer al mundo a 5 bebés que dependen por completo de nosotros; y Tomy y Manchas llenan la casa de curiosidad y alegría.»",
+      "«Cuidar a 9 gatos —con vacunas, leche especial, controles veterinarios y buena comida— supera con creces lo que puedo pagar solo. Cada aporte asegura su bienestar de hoy y me permite seguir dedicándome a protegerlos.»",
+      "«Y hay un sueño más grande: **reunir un fondo para una Finca Santuario**, un terreno seguro donde estos 9 gatos y muchos otros rescatados de la calle puedan correr, trepar árboles y envejecer tranquilos, lejos del tráfico y del abandono.»"
+    ],
+    "quote": "«Gracias por ser el protector que sus vidas necesitan.»",
+    "signature": "Mr. Gean",
+    "signatureRole": "Cuidador de los 9 gatos y creador de Al-Meow Palace"
+  },
+  "impact": {
+    "kicker": "Tu aporte",
+    "title": "¿Qué logra tu donación?",
+    "subtitle": "Elige un monto y descubre tu título nobiliario 👑. Los títulos son de broma; el impacto, no.",
+    "legend": "Elige un monto de donación",
+    "resultLabel": "Tu título:",
+    "cta": "Donar",
+    "note": "Montos aproximados según precios de referencia en Lima, donde cada dólar rinde mucho. Cualquier monto ayuda.",
+    "tiers": [
+      {
+        "amount": 10,
+        "title": "Escudero del Plato",
+        "impact": "Aprox. 3 días de comida para los 9 gatos"
+      },
+      {
+        "amount": 25,
+        "title": "Caballero del Biberón",
+        "impact": "Leche maternizada de apoyo para los 5 recién nacidos"
+      },
+      {
+        "amount": 50,
+        "title": "Noble de la Salud",
+        "impact": "Vacunas o desparasitación para varios gatos"
+      },
+      {
+        "amount": 100,
+        "title": "Emir de la Compasión",
+        "impact": "Una esterilización o una consulta de emergencia"
+      },
+      {
+        "amount": 250,
+        "title": "Gran Visir",
+        "impact": "Aprox. un mes de comida y arena para los 9 · nivel Trono de Bronce"
+      },
+      {
+        "amount": 500,
+        "title": "Sultán del Santuario",
+        "impact": "Meses de comida más veterinario · nivel Trono de Plata"
+      },
+      {
+        "amount": 1000,
+        "title": "Gran Jeque",
+        "impact": "Cuidado completo por meses y un gran impulso al fondo de la Finca Santuario · nivel Trono de Oro"
+      }
+    ],
+    "defaultTier": 2
+  },
+  "progress": {
+    "title": "Meta de este mes",
+    "raisedOf": "recaudado de",
+    "updated": "Actualizado el"
+  },
+  "donate": {
+    "kicker": "La Bóveda",
+    "title": "Cómo donar",
+    "subtitle": "Dona desde Estados Unidos, Perú o cualquier país en menos de un minuto. Todo llega directamente a Mr. Gean, el cuidador de los gatos.",
+    "order": [
+      "paypal",
+      "card",
+      "crypto",
+      "bcp"
+    ],
+    "holderLabel": "Titular",
+    "bcp": {
+      "title": "Transferencia BCP (Perú)",
+      "sub": "Desde Perú · cuentas de ahorro en soles",
+      "accountLabel": "Cuenta {n} · N.º de cuenta",
+      "cciLabel": "Cuenta {n} · CCI (desde otros bancos)",
+      "note": "Si transfieres desde otro banco, usa el CCI."
+    },
+    "paypal": {
+      "title": "PayPal",
+      "sub": "Cualquier país · saldo PayPal o tarjeta de crédito/débito",
+      "emailLabel": "Correo de PayPal",
+      "button": "Donar con PayPal",
+      "note": "PayPal normalmente permite pagar con tarjeta sin tener cuenta. Puede descontar una comisión."
+    },
+    "crypto": {
+      "title": "Cripto",
+      "sub": "USDT (TRC20) · Bitcoin (BTC) — ideal para aportes grandes",
+      "tabsLabel": "Elige la criptomoneda",
+      "addressLabel": "Dirección",
+      "networkLabel": "Red",
+      "qrAlt": "Código QR de la dirección {coin} de Mr. Gean",
+      "usdtWarning": "Envía USDT solo por la red Tron (TRC20). Otra red = fondos perdidos.",
+      "btcWarning": "Envía solo Bitcoin nativo (BTC) a esta dirección."
+    },
+    "after": {
+      "title": "¿Ya donaste? ¡Gracias de corazón!",
+      "text": "Escríbenos para confirmar tu aporte. Dinos el nombre (o apodo) y la bandera que quieres en el Muro de Honor y, si eres de los mayores mecenas, en tu trono.",
+      "button": "Avisar que doné",
+      "emailSubject": "Doné a Al-Meow Palace 🐾",
+      "emailBody": "¡Hola, Mr. Gean!\n\nAcabo de donar para los 9 gatos.\n\n- Monto y método:\n- ¿Quieres aparecer en el Muro de Honor / Tronos? (sí / no):\n- Nombre o apodo:\n- País (para la bandera):\n- Color favorito para mi avatar de gato (opcional):\n\nAdjunto mi comprobante. ¡Un abrazo a los gatitos!"
+    },
+    "card": {
+      "title": "Tarjeta",
+      "sub": "Tarjeta de crédito o débito",
+      "button": "Donar con tarjeta"
+    }
+  },
+  "wall": {
+    "kicker": "Muro de Honor",
+    "title": "Quienes ya ayudaron",
+    "empty": "Aquí aparecerán los nombres de quienes donen y quieran figurar. El primer lugar del muro te está esperando 👑",
+    "emptyCta": "Ser el primero",
+    "note": "Solo publicamos donaciones confirmadas y con permiso de quien dona.",
+    "colName": "Nombre",
+    "colTitle": "Título",
+    "colAmount": "Aporte",
+    "colDate": "Fecha"
+  },
+  "transparency": {
+    "kicker": "Transparencia",
+    "title": "¿A dónde va tu dinero?",
+    "items": [
+      "Comida y arena para los 9 gatos.",
+      "Leche maternizada y cuidados para los 5 recién nacidos.",
+      "Vacunas, desparasitación, esterilizaciones y visitas al veterinario.",
+      "La subsistencia básica de Mr. Gean, para que pueda dedicarse a su cuidado.",
+      "Lo que sobre va al fondo de la Finca Santuario."
+    ],
+    "disclosureTitle": "Importante",
+    "disclosure": "Al-Meow Palace es una iniciativa personal e independiente de Mr. Gean, no una ONG registrada. Las donaciones llegan a sus cuentas personales y no son deducibles de impuestos.",
+    "costsTitle": "Gastos mensuales",
+    "costsTotal": "Total",
+    "updatesTitle": "Novedades de los gatos"
+  },
+  "share": {
+    "title": "¿No puedes donar? Comparte",
+    "text": "Compartir es gratis y ayuda muchísimo: un mensaje en WhatsApp puede llegar a quien sí puede donar.",
+    "message": "Hay 3 tronos reales vacíos y 9 gatos rescatados (¡5 recién nacidos!) necesitan un héroe 👑🐾",
+    "native": "Compartir",
+    "copyLink": "Copiar enlace"
+  },
+  "faq": {
+    "kicker": "Preguntas frecuentes",
+    "title": "Todo lo que quieres saber",
+    "items": [
+      {
+        "q": "¿Los gatos son reales?",
+        "a": "Sí. Son 9 gatos reales que viven en Lima bajo el cuidado de Mr. Gean. El palacio, los jeques y los títulos nobiliarios son de broma: una forma alegre de pedir ayuda sin recurrir a la lástima."
+      },
+      {
+        "q": "¿Puedo donar desde Estados Unidos u otro país?",
+        "a": "Sí. PayPal funciona desde EE. UU. y casi cualquier país, con saldo PayPal o tarjeta. Para aportes grandes también puedes usar cripto (USDT por TRC20 o Bitcoin)."
+      },
+      {
+        "q": "¿Cómo funcionan los tronos?",
+        "a": "Las tres donaciones confirmadas más grandes ocupan el Trono de Oro, de Plata y de Bronce, cada uno con un monto mínimo. Para quitarle un trono a alguien hay que donar más que esa persona. Después de donar, envía tu comprobante con tu nombre o apodo, bandera y color favorito para tu avatar 3D."
+      },
+      {
+        "q": "¿Qué es el Mecenas Fundador?",
+        "a": "La primera persona que done —cualquier monto— será Mecenas Fundador de Al-Meow Palace y conservará ese título para siempre, aunque otros donen más después."
+      },
+      {
+        "q": "¿A dónde va mi donación?",
+        "a": "A comida, arena, leche para los recién nacidos, vacunas y veterinario de los 9 gatos, y a la subsistencia básica de Mr. Gean para que pueda dedicarse a cuidarlos. Lo que sobre se guarda para el fondo de la Finca Santuario."
+      },
+      {
+        "q": "¿Al-Meow Palace es una ONG? ¿Es deducible?",
+        "a": "No. Es una iniciativa personal e independiente. Las donaciones llegan a las cuentas personales de Mr. Gean y no son deducibles de impuestos en ningún país."
+      },
+      {
+        "q": "¿Cuánto debo donar?",
+        "a": "Lo que quieras. Como referencia, US$ 10 cubren aproximadamente 3 días de comida para los 9 gatos. Cualquier monto ayuda."
+      },
+      {
+        "q": "¿Puedo ser anónimo?",
+        "a": "Claro. Solo publicamos el nombre de quien pide aparecer. También puedes elegir un apodo para el muro o tu trono."
+      },
+      {
+        "q": "¿Puedo ayudar sin dinero?",
+        "a": "¡Sí! Compartir esta página en WhatsApp o redes ayuda muchísimo. Si quieres donar comida o arena, escribe al correo de contacto para coordinar."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Un palacio de mentira para 9 gatos de verdad. Rescate felino independiente en Lima, Perú.",
+    "navTitle": "Navegación",
+    "contactTitle": "Contacto",
+    "followTitle": "Síguenos",
+    "rights": "Al-Meow Palace · Una iniciativa de Mr. Gean · Lima, Perú",
+    "joke": "Ningún gato fue obligado a usar coronas de oro macizo durante la creación de esta web."
+  },
+  "thrones": {
+    "kicker": "La Sala del Trono",
+    "titleEmpty": "3 tronos. 0 reyes. (Por ahora.)",
+    "title": "La Sala del Trono",
+    "subtitle": "Los tres mecenas más generosos ocupan los tronos, con su nombre, su bandera y su propio avatar 3D de gato con corona, a la vista de cada visitante.",
+    "names": [
+      "El Trono de Oro",
+      "El Trono de Plata",
+      "El Trono de Bronce"
+    ],
+    "ranks": [
+      "Gran Jeque",
+      "Sultán",
+      "Gran Visir"
+    ],
+    "vacant": "Vacante",
+    "claimFrom": "Reclámalo desde {amount}",
+    "beatIt": "Quítaselo con más de {amount}",
+    "heldBy": "Lo ocupa",
+    "claimCta": "Reclamar este trono",
+    "hint": "Arrastra para mirar · toca un trono",
+    "you": "¿TÚ?",
+    "founding": {
+      "titleOpen": "El título de Mecenas Fundador sigue disponible",
+      "textOpen": "La primera persona que done —cualquier monto— será el Mecenas Fundador de Al-Meow Palace. Para siempre. Solo puede haber uno.",
+      "titleTaken": "Mecenas Fundador",
+      "textTaken": "{name} fue el primero en creer en el palacio. Ese título es suyo para siempre.",
+      "cta": "Ser el primero"
+    },
+    "note": "Los tronos y el Muro de Honor se actualizan a mano después de confirmar cada donación, y solo con permiso de quien dona.",
+    "subtitleEmpty": "Ahora mismo todos los tronos esperan a alguien digno."
+  }
+}

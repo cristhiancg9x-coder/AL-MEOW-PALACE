@@ -1,0 +1,141 @@
+{
+  "_README": "Edita SOLO datos reales aquí y luego ejecuta: npm run build. Todo lo que esté vacío o en null se oculta automáticamente en la web.",
+  "siteUrl": "https://gatitosmiau.vercel.app",
+  "googleSiteVerification": "lhPPSn-pB9jP4mPBlKM7Kig3xuQc3q79cfcd04RInSI",
+  "usdToPen": 3.7,
+  "thrones": {
+    "_comment": "Monto mínimo en USD para ocupar cada trono (oro, plata, bronce). Para quitarle el trono a alguien hay que superar su monto.",
+    "minimums": [
+      1000,
+      500,
+      250
+    ]
+  },
+  "contact": {
+    "email": "donacionparagatitos@gmail.com",
+    "city": "Lima",
+    "country": "PE"
+  },
+  "social": {
+    "_comment": "Pega las URLs completas de tus perfiles (ej. https://www.instagram.com/tu_usuario). Vacío = no se muestra.",
+    "instagram": "",
+    "tiktok": "",
+    "facebook": "",
+    "youtube": ""
+  },
+  "payments": {
+    "holder": "Mr. Gean",
+    "bcp": [
+      {
+        "account": "21504187354046",
+        "cci": "00221510418735404625"
+      },
+      {
+        "account": "21599723814020",
+        "cci": "00221519972381402022"
+      }
+    ],
+    "paypal": {
+      "email": "zqpswe@gmail.com"
+    },
+    "usdt": {
+      "network": "Tron (TRC20)",
+      "address": "TPQxqrk4vTg7uvPciY3PLF3LaeCobEQvyf",
+      "qr": "assets/qr-usdt.jpeg"
+    },
+    "btc": {
+      "network": "Bitcoin (BTC)",
+      "address": "16knqtZoFVvfWaUUFMAmm13T6vsdrCDGdd",
+      "qr": "assets/qr-btc.jpeg"
+    },
+    "card": {
+      "_comment": "Opcional: enlace de pago con tarjeta (Ko-fi, Buy Me a Coffee, etc.). Vacío = no se muestra.",
+      "url": ""
+    }
+  },
+  "fundraising": {
+    "_comment": "Pon cifras REALES en soles. Si monthlyGoal es null, la barra de progreso no se muestra.",
+    "monthlyGoal": null,
+    "raisedThisMonth": null,
+    "lastUpdated": null
+  },
+  "monthlyCosts": [],
+  "_monthlyCostsExample": [
+    {
+      "es": "Comida para los 9 gatos",
+      "en": "Food for all 9 cats",
+      "amount": 0
+    },
+    {
+      "es": "Arena sanitaria",
+      "en": "Cat litter",
+      "amount": 0
+    },
+    {
+      "es": "Leche maternizada (recién nacidos)",
+      "en": "Kitten milk replacer (newborns)",
+      "amount": 0
+    },
+    {
+      "es": "Veterinario, vacunas y desparasitación",
+      "en": "Vet, vaccines and deworming",
+      "amount": 0
+    }
+  ],
+  "donors": [],
+  "_donorsExample": [
+    {
+      "name": "Jane from Miami",
+      "country": "US",
+      "amount": 100,
+      "currency": "USD",
+      "date": "2026-12-01",
+      "message": "For the kittens!",
+      "avatarColor": "#F4A340"
+    },
+    {
+      "name": "Ana de Miraflores",
+      "country": "PE",
+      "amount": 50,
+      "currency": "PEN",
+      "date": "2026-12-02"
+    }
+  ],
+  "updates": [],
+  "_updatesExample": [
+    {
+      "date": "2026-12-01",
+      "es": "Los 5 gatitos abrieron los ojos.",
+      "en": "The 5 kittens opened their eyes.",
+      "image": ""
+    }
+  ],
+  "cats": [
+    {
+      "id": "gatito",
+      "svg": "assets/cat-1.svg",
+      "photo": ""
+    },
+    {
+      "id": "naranjosa",
+      "svg": "assets/cat-2.svg",
+      "photo": ""
+    },
+    {
+      "id": "tomy",
+      "svg": "assets/cat-3.svg",
+      "photo": ""
+    },
+    {
+      "id": "manchas",
+      "svg": "assets/cat-4.svg",
+      "photo": ""
+    },
+    {
+      "id": "camada",
+      "svg": "assets/cat-5.svg",
+      "photo": "",
+      "featured": true
+    }
+  ]
+}
