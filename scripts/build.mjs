@@ -144,7 +144,7 @@ function catCard(cat, c) {
   return `
           <article class="cat-card${featured}">
             <figure class="cat-figure">
-              <img src="${asset(img)}" alt="${esc(t.alt)}" width="400" height="400" loading="lazy" decoding="async">
+              <img src="${asset(img)}" alt="${esc(t.alt)}" width="400" height="400" loading="lazy" decoding="async"${cat.photo && /^\d{1,3}% \d{1,3}%$/.test(cat.photoFocus || '') ? ` style="object-position:${cat.photoFocus}"` : ''}>
               <figcaption class="cat-badge">${esc(t.badge)}</figcaption>
             </figure>
             <div class="cat-body">
@@ -734,7 +734,7 @@ function renderPage(lang) {
   const url = pageUrl(lang);
   const ogImage = SITE + asset(ogFile(lang));
   const heroCat = config.cats.find((x) => x.featured) || config.cats[0];
-  const heroImg = heroCat.photo || heroCat.svg;
+  const heroImg = config.heroPhoto || heroCat.photo || heroCat.svg;
   const mail = config.contact.email;
   const mailto = `mailto:${mail}?subject=${encodeURIComponent(c.donate.after.emailSubject)}&body=${encodeURIComponent(c.donate.after.emailBody)}`;
   const tiers = c.impact.tiers;

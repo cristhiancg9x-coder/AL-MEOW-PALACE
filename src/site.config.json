@@ -20,6 +20,7 @@
     "_comment": "Foto REAL de Mr. Gean con los gatos (ej. assets/mr-gean.jpg). Aparece en la historia y en los datos para Google. Vacío = no se muestra.",
     "photo": ""
   },
+  "heroPhoto": "assets/photos/hero-dos-gatitos.jpg",
   "social": {
     "_comment": "Pega las URLs completas de tus perfiles (ej. https://www.instagram.com/tu_usuario). Vacío = no se muestra.",
     "instagram": "",
@@ -118,27 +119,32 @@
     {
       "id": "gatito",
       "svg": "assets/cat-1.svg",
-      "photo": ""
+      "photo": "assets/photos/gatito.jpg",
+      "photoFocus": "45% 70%"
     },
     {
       "id": "naranjosa",
       "svg": "assets/cat-2.svg",
-      "photo": ""
+      "photo": "assets/photos/naranjosa.jpg",
+      "photoFocus": "55% 62%"
     },
     {
       "id": "tomy",
       "svg": "assets/cat-3.svg",
-      "photo": ""
+      "photo": "assets/photos/tomy.jpg",
+      "photoFocus": "45% 70%"
     },
     {
       "id": "manchas",
       "svg": "assets/cat-4.svg",
-      "photo": ""
+      "photo": "assets/photos/manchas.jpg",
+      "photoFocus": "50% 58%"
     },
     {
       "id": "camada",
       "svg": "assets/cat-5.svg",
-      "photo": "",
+      "photo": "assets/photos/camada.jpg",
+      "photoFocus": "50% 55%",
       "featured": true
     }
   ],
