@@ -9,11 +9,11 @@
   "langName": "Español",
   "langShort": "ES",
   "meta": {
-    "title": "Ayuda a 9 gatos rescatados en Lima | Al-Meow Palace",
-    "description": "9 gatos rescatados en Lima, entre ellos 5 gatitos, necesitan comida, vacunas y un santuario. Dona por PayPal, tarjeta, cripto o BCP y reclama un trono real.",
+    "title": "Ayuda a 9 gatos y 5 recién nacidos | Al-Meow Palace",
+    "description": "9 gatos rescatados en Lima, entre ellos 5 recién nacidos, necesitan comida, veterinario y santuario. Dona por PayPal, tarjeta, cripto o BCP y reclama un trono.",
     "ogTitle": "Hay 3 tronos vacíos y 9 gatos rescatados necesitan un héroe 👑🐾",
-    "ogDescription": "Alimenta a 5 gatitos rescatados y a su familia, conviértete en Mecenas Fundador o reclama el Trono de Oro. Un palacio de mentira para gatos de verdad.",
-    "ogImageAlt": "Dos gatitos rescatados durmiendo abrazados. Al-Meow Palace: ayuda a 9 gatos rescatados en Lima."
+    "ogDescription": "Alimenta a 5 gatitos recién nacidos y a su familia, conviértete en Mecenas Fundador o reclama el Trono de Oro. Un palacio de mentira para gatos de verdad.",
+    "ogImageAlt": "Tomy y Manchas, dos de los gatos rescatados, durmiendo abrazados. Al-Meow Palace: ayuda a 9 gatos rescatados en Lima."
   },
   "ui": {
     "navLabel": "Navegación principal",
@@ -48,15 +48,15 @@
   "hero": {
     "eyebrow": "Rescate real · Lima, Perú",
     "kicker": "Al-Meow Palace — un palacio de mentira para gatos de verdad",
-    "title": "Ayuda a 9 gatos y gatitos rescatados en Lima",
-    "lead": "Mr. Gean rescató a Naranjosa, a Gatito, a Tomy y a Manchas, y hoy cuida a los nueve todos los días, incluidos los **5 gatitos** de Naranjosa, que crecen rapidísimo (igual que sus cuentas de comida y veterinario). Tu aporte paga comida, vacunas y veterinario — y los mecenas más generosos **ocupan un trono real**.",
+    "title": "Ayuda a 9 gatos rescatados y 5 recién nacidos",
+    "lead": "Naranjosa acaba de tener **5 bebés**. Mr. Gean la rescató a ella y a Gatito, y cuida todos los días a los nueve, incluidos los dos hijitos de Gatito, Tomy y Manchas. Tu aporte paga comida, leche para los bebés y veterinario — y los mecenas más generosos **ocupan un trono real**.",
     "ctaPrimary": "Donar ahora",
     "ctaSecondary": "Ver los tronos 👑",
     "hooks": [
       {
-        "icon": "🐾",
-        "title": "Por los gatitos",
-        "text": "5 gatitos en crecimiento necesitan comida, vacunas y veterinario."
+        "icon": "🍼",
+        "title": "Por los recién nacidos",
+        "text": "5 recién nacidos dependen de su mamá… y de ti."
       },
       {
         "icon": "🥇",
@@ -69,17 +69,17 @@
         "text": "Los mayores mecenas tienen trono y avatar 3D con corona."
       }
     ],
-    "imageAlt": "Dos de los gatitos rescatados durmiendo abrazados en una camita rosada",
+    "imageAlt": "Tomy y Manchas durmiendo abrazados en una camita rosada",
     "unit": "**US$ 1 ≈ 1 día de comida para 1 gato**"
   },
   "urgent": {
     "title": "¿Por qué ahora?",
-    "text": "Cinco gatitos creciendo significan cinco veces más comida, vacunas y desparasitaciones y, pronto, esterilizaciones. Es justo cuando cada aporte pesa más."
+    "text": "Las primeras semanas de vida de los 5 recién nacidos son las más delicadas: necesitan una mamá bien alimentada, calor, leche especial y control veterinario. Es justo cuando cada aporte pesa más."
   },
   "cats": {
     "kicker": "La familia real",
     "title": "Conoce a los 9 gatos",
-    "subtitle": "4 gatos rescatados y la camada de 5 gatitos de Naranjosa. Los títulos de realeza son de broma; el cariño (y las cuentas del veterinario) son muy reales.",
+    "subtitle": "Gatito y sus hijos Tomy y Manchas, más Naranjosa y su camada de 5 recién nacidos. Los títulos de realeza son de broma; el cariño (y las cuentas del veterinario) son muy reales.",
     "needsLabel": "Necesita",
     "cta": "Ayudar a",
     "ctaCamada": "Ayudar a la camada",
@@ -99,16 +99,16 @@
         "name": "Naranjosa",
         "role": "La Reina Madre · hembra adulta",
         "badge": "💎 Reina Madre",
-        "bio": "La mamá valiente de la camada. Crió a sus 5 gatitos con una paciencia infinita y todavía vigila a cada uno. Necesita buena comida para recuperar fuerzas y un chequeo veterinario.",
+        "bio": "Acaba de dar a luz a 5 bebés y los cuida día y noche. Para producir leche suficiente necesita comida de alta energía y un chequeo post-parto.",
         "needs": [
-          "Alimento de calidad",
-          "Chequeo veterinario"
+          "Alimento de alta energía",
+          "Chequeo post-parto"
         ],
         "alt": "Naranjosa, gata naranja atigrada, sentada en el piso mirando a la cámara"
       },
       "tomy": {
         "name": "Tomy",
-        "role": "El Príncipe Explorador · macho pequeño",
+        "role": "El Príncipe Explorador · hijito de Gatito",
         "badge": "⚡ Explorador",
         "bio": "Un rayo de energía. Investiga cada cojín y cada estante, y practica emboscadas amistosas a cualquiera que pase.",
         "needs": [
@@ -119,7 +119,7 @@
       },
       "manchas": {
         "name": "Manchas",
-        "role": "El Pequeño Guardián · macho pequeño",
+        "role": "El Pequeño Guardián · hijito de Gatito",
         "badge": "✨ Guardián",
         "bio": "Reconocible por sus motas oscuras. Noble y fiel: duerme siempre cerca de su mamá y de la camada, como si montara guardia.",
         "needs": [
@@ -129,16 +129,16 @@
         "alt": "Manchas, gatito blanco y negro con una manchita negra en la nariz, sentado junto al refrigerador"
       },
       "camada": {
-        "name": "La Camada: 5 gatitos",
-        "role": "El futuro del santuario · 5 gatitos en crecimiento",
-        "badge": "🐾 5 gatitos",
-        "bio": "Los 5 hijos de Naranjosa: curiosos, comilones y cada día más grandes. Ahora necesitan buena comida para gatitos, sus vacunas y desparasitaciones y, en unos meses, su esterilización.",
+        "name": "La Camada: 5 recién nacidos",
+        "role": "El futuro del santuario · 5 bebés lactantes (3 naranjas, 2 oscuros)",
+        "badge": "🍼 5 recién nacidos",
+        "bio": "Los 5 bebés de Naranjosa. Todavía dependen por completo de su mamá: necesitan calor, leche maternizada de apoyo y controles veterinarios y, más adelante, sus primeras vacunas y desparasitaciones.",
         "needs": [
-          "Comida para gatitos",
-          "Vacunas",
-          "Desparasitación"
+          "Leche maternizada",
+          "Calor",
+          "Control veterinario"
         ],
-        "alt": "Los 5 gatitos acurrucados juntos sobre una alfombra morada"
+        "alt": "Los gatitos recién nacidos de Naranjosa acurrucados sobre una alfombra morada"
       }
     }
   },
@@ -146,8 +146,8 @@
     "kicker": "La historia",
     "title": "Un mensaje de Mr. Gean",
     "paragraphs": [
-      "«Estos 9 gatitos son **mi familia y mi vida entera**. Gatito es nuestra matriarca serena; Naranjosa es la mamá valiente de 5 gatitos que crecen a toda velocidad; y Tomy y Manchas llenan la casa de curiosidad y alegría.»",
-      "«Cuidar a 9 gatos —con vacunas, desparasitaciones, controles veterinarios y buena comida— supera con creces lo que puedo pagar solo. Cada aporte asegura su bienestar de hoy y me permite seguir dedicándome a protegerlos.»",
+      "«Estos 9 gatitos son **mi familia y mi vida entera**. Gatito es nuestra matriarca serena y la mamá de Tomy y Manchas, que llenan la casa de curiosidad y alegría; Naranjosa es la mamá valiente que acaba de traer al mundo a 5 bebés que dependen por completo de nosotros.»",
+      "«Cuidar a 9 gatos —con vacunas, leche especial para los bebés, controles veterinarios y buena comida— supera con creces lo que puedo pagar solo. Cada aporte asegura su bienestar de hoy y me permite seguir dedicándome a protegerlos.»",
       "«Y hay un sueño más grande: **reunir un fondo para una Finca Santuario**, un terreno seguro donde estos 9 gatos y muchos otros rescatados de la calle puedan correr, trepar árboles y envejecer tranquilos, lejos del tráfico y del abandono.»"
     ],
     "quote": "«Gracias por ser el protector que sus vidas necesitan.»",
@@ -171,8 +171,8 @@
       },
       {
         "amount": 25,
-        "title": "Caballero de los Gatitos",
-        "impact": "Buena comida para los 5 gatitos en crecimiento"
+        "title": "Caballero del Biberón",
+        "impact": "Leche maternizada de apoyo para los 5 recién nacidos"
       },
       {
         "amount": 50,
@@ -272,7 +272,7 @@
     "title": "¿A dónde va tu dinero?",
     "items": [
       "Comida y arena para los 9 gatos.",
-      "Comida, vacunas y desparasitación para los 5 gatitos.",
+      "Leche maternizada y cuidados para los 5 recién nacidos.",
       "Vacunas, desparasitación, esterilizaciones y visitas al veterinario.",
       "La subsistencia básica de Mr. Gean, para que pueda dedicarse a su cuidado.",
       "Lo que sobre va al fondo de la Finca Santuario."
@@ -286,7 +286,7 @@
   "share": {
     "title": "¿No puedes donar? Comparte",
     "text": "Compartir es gratis y ayuda muchísimo: un mensaje en WhatsApp puede llegar a quien sí puede donar.",
-    "message": "Hay 3 tronos reales vacíos y 9 gatos rescatados (¡5 son gatitos!) necesitan un héroe 👑🐾",
+    "message": "Hay 3 tronos reales vacíos y 9 gatos rescatados (¡5 recién nacidos!) necesitan un héroe 👑🐾",
     "native": "Compartir",
     "copyLink": "Copiar enlace"
   },
@@ -312,7 +312,7 @@
       },
       {
         "q": "¿A dónde va mi donación?",
-        "a": "A comida, arena, vacunas, desparasitación y veterinario de los 9 gatos, y a la subsistencia básica de Mr. Gean para que pueda dedicarse a cuidarlos. Lo que sobre se guarda para el fondo de la Finca Santuario."
+        "a": "A comida, arena, leche para los recién nacidos, vacunas y veterinario de los 9 gatos, y a la subsistencia básica de Mr. Gean para que pueda dedicarse a cuidarlos. Lo que sobre se guarda para el fondo de la Finca Santuario."
       },
       {
         "q": "¿Al-Meow Palace es una ONG? ¿Es deducible?",
@@ -377,16 +377,16 @@
     "base": "/es/gatos/",
     "home": "Inicio",
     "title": "{name}, gato rescatado en Lima | Al-Meow Palace",
-    "description": "Conoce a {name}: {bio}… Ayuda a este gato rescatado y a toda la familia de 9.",
+    "description": "Conoce a {name}: {bio}… Ayuda a este gato rescatado y a los 5 recién nacidos.",
     "h1": "Conoce a {name}",
     "helpTitle": "Ayuda a {name} y a toda la familia",
-    "helpText": "Cada aporte paga comida, vacunas y veterinario para los 9. Los mayores mecenas ocupan un trono real 👑.",
+    "helpText": "Cada aporte paga comida, leche para los bebés y veterinario para los 9. Los mayores mecenas ocupan un trono real 👑.",
     "others": "Conoce al resto de la familia"
   },
   "updatesPage": {
     "path": "/es/novedades/",
     "title": "Novedades de los 9 gatos rescatados | Al-Meow Palace",
-    "description": "Noticias con fecha, fotos y avances de Naranjosa, sus 5 gatitos, Gatito, Tomy y Manchas en Lima, Perú.",
+    "description": "Noticias con fecha, fotos y avances de Naranjosa, sus 5 recién nacidos, Gatito, Tomy y Manchas en Lima, Perú.",
     "h1": "Novedades de los gatos",
     "intro": "Noticias reales y con fecha desde el palacio: cómo crecen los gatitos, visitas al veterinario y en qué se usaron tus aportes.",
     "ctaTitle": "¿Quieres ser parte de la próxima novedad?",
@@ -405,7 +405,7 @@
     "items": {
       "pandilla": {
         "title": "Te presento a la pandilla",
-        "caption": "Los 9 en 13 segundos, bebés incluidos."
+        "caption": "Los 9 en 13 segundos, recién nacidos incluidos."
       },
       "tomy-manchas-arropaditos": {
         "title": "Arropaditos",
