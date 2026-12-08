@@ -36,6 +36,7 @@
     "stickyTextNone": "👑 Can you dethrone a Sheikh?"
   },
   "nav": {
+    "videos": "Videos",
     "thrones": "Thrones",
     "cats": "The 9 cats",
     "impact": "Your impact",
@@ -68,7 +69,8 @@
         "text": "Top patrons get a throne and a crowned 3D avatar."
       }
     ],
-    "imageAlt": "Two of the rescued kittens asleep, hugging each other on a pink cat bed"
+    "imageAlt": "Two of the rescued kittens asleep, hugging each other on a pink cat bed",
+    "unit": "**US$1 ≈ 1 day of food for 1 cat**"
   },
   "urgent": {
     "title": "Why now?",
@@ -198,7 +200,8 @@
         "impact": "Full care for months and a real start on the Sanctuary Farm fund · Golden Throne level"
       }
     ],
-    "defaultTier": 2
+    "defaultTier": 2,
+    "unit": "Rule of thumb: **US$1 ≈ 1 day of food for 1 cat** (a conservative estimate)."
   },
   "progress": {
     "title": "This month's goal",
@@ -388,5 +391,60 @@
     "intro": "Real, dated news from the palace: how the kittens are growing, vet visits and what your gifts paid for.",
     "ctaTitle": "Want to be part of the next update?",
     "seeAll": "See all updates"
+  },
+  "videos": {
+    "kicker": "Real cats · real home · real videos",
+    "title": "See them for yourself",
+    "subtitle": "Not stock photos. Not AI. Short clips filmed at home in Lima this December, so you know exactly who your gift feeds.",
+    "filmed": "Filmed",
+    "play": "Play video",
+    "pause": "Pause video",
+    "ctaTitle": "Now you’ve met them. Will you feed them?",
+    "cta": "Donate now",
+    "note": "Videos play silently. Tap a video to pause it.",
+    "items": {
+      "pandilla": {
+        "title": "Meet the gang",
+        "caption": "All 9 of them in 13 seconds, babies included."
+      },
+      "tomy-manchas-arropaditos": {
+        "title": "Tucked in for the night",
+        "caption": "Tomy and Manchas, warm and ready for bed."
+      },
+      "naranjosa": {
+        "title": "Naranjosa inspects the camera",
+        "caption": "The boss checks who’s filming."
+      },
+      "gatito": {
+        "title": "Gatito on patrol",
+        "caption": "The lady of the house, hunting flower petals."
+      },
+      "tomy": {
+        "title": "Tomy: who’s knocking?",
+        "caption": "Their new cardboard house came with a window."
+      },
+      "manchas": {
+        "title": "Manchas guards the stool",
+        "caption": "His motto: “It wasn’t me.”"
+      },
+      "tomy-manchas-lucha": {
+        "title": "Wrestling night",
+        "caption": "Tomy vs Manchas. Nobody ever wins."
+      }
+    }
+  },
+  "goalBlock": {
+    "title": "Our goal",
+    "raisedOf": "raised of",
+    "donors": "Every confirmed gift moves this bar.",
+    "deadline": "Deadline:",
+    "updated": "Updated"
+  },
+  "challenge": {
+    "kicker": "🔥 Royal Challenge",
+    "title": "Every dollar counts double",
+    "text": "{matcher} will match every gift, dollar for dollar, up to {amount}.",
+    "deadline": "Until {date}.",
+    "cta": "Double my gift"
   }
 }

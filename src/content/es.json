@@ -36,6 +36,7 @@
     "stickyTextNone": "👑 ¿Te atreves a destronar a un Jeque?"
   },
   "nav": {
+    "videos": "Videos",
     "thrones": "Tronos",
     "cats": "Los 9 gatos",
     "impact": "Tu aporte",
@@ -68,7 +69,8 @@
         "text": "Los mayores mecenas tienen trono y avatar 3D con corona."
       }
     ],
-    "imageAlt": "Dos de los gatitos rescatados durmiendo abrazados en una camita rosada"
+    "imageAlt": "Dos de los gatitos rescatados durmiendo abrazados en una camita rosada",
+    "unit": "**US$ 1 ≈ 1 día de comida para 1 gato**"
   },
   "urgent": {
     "title": "¿Por qué ahora?",
@@ -198,7 +200,8 @@
         "impact": "Cuidado completo por meses y un gran impulso al fondo de la Finca Santuario · nivel Trono de Oro"
       }
     ],
-    "defaultTier": 2
+    "defaultTier": 2,
+    "unit": "Regla fácil: **US$ 1 ≈ 1 día de comida para 1 gato** (cálculo conservador)."
   },
   "progress": {
     "title": "Meta de este mes",
@@ -388,5 +391,60 @@
     "intro": "Noticias reales y con fecha desde el palacio: cómo crecen los gatitos, visitas al veterinario y en qué se usaron tus aportes.",
     "ctaTitle": "¿Quieres ser parte de la próxima novedad?",
     "seeAll": "Ver todas las novedades"
+  },
+  "videos": {
+    "kicker": "Gatos reales · casa real · videos reales",
+    "title": "Míralos con tus propios ojos",
+    "subtitle": "No son fotos de stock ni inteligencia artificial: son clips grabados en casa, en Lima, este diciembre. Así sabes exactamente a quién alimenta tu aporte.",
+    "filmed": "Grabado el",
+    "play": "Reproducir video",
+    "pause": "Pausar video",
+    "ctaTitle": "Ya los conoces. ¿Los ayudas a comer?",
+    "cta": "Donar ahora",
+    "note": "Los videos se reproducen sin sonido. Toca un video para pausarlo.",
+    "items": {
+      "pandilla": {
+        "title": "Te presento a la pandilla",
+        "caption": "Los 9 en 13 segundos, bebés incluidos."
+      },
+      "tomy-manchas-arropaditos": {
+        "title": "Arropaditos",
+        "caption": "Tomy y Manchas, calentitos y listos para dormir."
+      },
+      "naranjosa": {
+        "title": "Naranjosa inspecciona la cámara",
+        "caption": "La jefa revisa quién está grabando."
+      },
+      "gatito": {
+        "title": "Gatito de patrulla",
+        "caption": "La señora de la casa, cazando pétalos."
+      },
+      "tomy": {
+        "title": "Tomy: ¿quién toca?",
+        "caption": "Su nueva casita de cartón vino con ventana."
+      },
+      "manchas": {
+        "title": "Manchas, guardia del banquito",
+        "caption": "Su lema: «Yo no fui»."
+      },
+      "tomy-manchas-lucha": {
+        "title": "Noche de lucha libre",
+        "caption": "Tomy contra Manchas. Nunca gana nadie."
+      }
+    }
+  },
+  "goalBlock": {
+    "title": "Nuestra meta",
+    "raisedOf": "recaudado de",
+    "donors": "Cada donación confirmada mueve esta barra.",
+    "deadline": "Fecha límite:",
+    "updated": "Actualizado el"
+  },
+  "challenge": {
+    "kicker": "🔥 Desafío Real",
+    "title": "Cada dólar vale doble",
+    "text": "{matcher} igualará cada donación, dólar por dólar, hasta {amount}.",
+    "deadline": "Hasta el {date}.",
+    "cta": "Duplicar mi aporte"
   }
 }

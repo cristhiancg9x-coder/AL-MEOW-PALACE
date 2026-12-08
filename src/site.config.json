@@ -64,6 +64,20 @@
     "raisedThisMonth": null,
     "lastUpdated": null
   },
+  "goal": {
+    "_comment": "Meta en USD con barra de progreso (estilo #TeamTrees). SOLO cifras reales. amount null = oculto. raised = lo realmente recibido.",
+    "amount": null,
+    "raised": 0,
+    "deadline": null,
+    "lastUpdated": null
+  },
+  "challenge": {
+    "_comment": "Desafío Real: un mecenas REAL iguala cada donación (como el jeque que completó 1 Billion Meals). active:false = oculto. Nunca lo actives sin un mecenas real.",
+    "active": false,
+    "matcher": "",
+    "matchUpTo": 0,
+    "deadline": null
+  },
   "monthlyCosts": [],
   "_monthlyCostsExample": [
     {
@@ -146,6 +160,57 @@
       "photo": "assets/photos/camada.jpg",
       "photoFocus": "50% 55%",
       "featured": true
+    }
+  ],
+  "videos": [
+    {
+      "id": "pandilla",
+      "file": "assets/videos/pandilla.mp4",
+      "poster": "assets/videos/pandilla.jpg",
+      "date": "2026-12-04",
+      "duration": 13
+    },
+    {
+      "id": "tomy-manchas-arropaditos",
+      "file": "assets/videos/tomy-manchas-arropaditos.mp4",
+      "poster": "assets/videos/tomy-manchas-arropaditos.jpg",
+      "date": "2026-12-04",
+      "duration": 10
+    },
+    {
+      "id": "naranjosa",
+      "file": "assets/videos/naranjosa.mp4",
+      "poster": "assets/videos/naranjosa.jpg",
+      "date": "2026-12-05",
+      "duration": 7
+    },
+    {
+      "id": "gatito",
+      "file": "assets/videos/gatito.mp4",
+      "poster": "assets/videos/gatito.jpg",
+      "date": "2026-12-05",
+      "duration": 7
+    },
+    {
+      "id": "tomy",
+      "file": "assets/videos/tomy.mp4",
+      "poster": "assets/videos/tomy.jpg",
+      "date": "2026-12-05",
+      "duration": 8
+    },
+    {
+      "id": "manchas",
+      "file": "assets/videos/manchas.mp4",
+      "poster": "assets/videos/manchas.jpg",
+      "date": "2026-12-04",
+      "duration": 8
+    },
+    {
+      "id": "tomy-manchas-lucha",
+      "file": "assets/videos/tomy-manchas-lucha.mp4",
+      "poster": "assets/videos/tomy-manchas-lucha.jpg",
+      "date": "2026-12-04",
+      "duration": 14
     }
   ],
   "indexNowKey": "a1035c62dcffbf4d0ae11c63f0d0a3fc",

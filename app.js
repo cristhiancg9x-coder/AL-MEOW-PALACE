@@ -672,8 +672,58 @@ function buildThroneRoom(stage) {
   sync();
 }
 
+/* ---------- Real cat videos: play silently while on screen, pause off screen ---------- */
+function initVideos() {
+  const cards = document.querySelectorAll('.video-card');
+  if (!cards.length) return;
+  const setState = (card, playing) => {
+    const btn = card.querySelector('.video-toggle');
+    const video = card.querySelector('video');
+    card.classList.toggle('is-playing', playing);
+    if (btn) btn.setAttribute('aria-label', playing ? video.dataset.labelPause : video.dataset.labelPlay);
+  };
+  const play = (card) => {
+    const video = card.querySelector('video');
+    video.muted = true;
+    const p = video.play();
+    if (p && p.then) p.then(() => setState(card, true)).catch(() => setState(card, false));
+  };
+  const pause = (card) => {
+    card.querySelector('video').pause();
+    setState(card, false);
+  };
+  cards.forEach((card) => {
+    const video = card.querySelector('video');
+    video.addEventListener('pause', () => setState(card, false));
+    video.addEventListener('play', () => setState(card, true));
+    card.querySelector('.video-frame').addEventListener('click', () => {
+      card.dataset.userPaused = video.paused ? '' : '1';
+      if (video.paused) play(card);
+      else pause(card);
+    });
+  });
+  // Autoplay only without "reduce motion" and without data saver; otherwise tap to play.
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (reducedMotion || saveData || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        const card = e.target;
+        if (e.isIntersecting && e.intersectionRatio >= 0.6) {
+          if (!card.dataset.userPaused) play(card);
+        } else if (!card.querySelector('video').paused) {
+          pause(card);
+        }
+      });
+    },
+    { threshold: [0, 0.6] }
+  );
+  cards.forEach((card) => io.observe(card));
+}
+
 /* ---------- Boot ---------- */
 document.addEventListener('DOMContentLoaded', () => {
+  initVideos();
   initCopyButtons();
   initTabs();
   initImpact();

@@ -252,6 +252,63 @@ function paymentCard(method, c) {
   return '';
 }
 
+/* ---------- Real videos (proof the cats exist) ---------- */
+const VIDEOS = (config.videos || []).filter((v) => v && v.file && existsSync(join(ROOT, v.file)));
+function videosBlock(c) {
+  if (!VIDEOS.length || !c.videos) return '';
+  const v = c.videos;
+  const cards = VIDEOS.map((vid) => {
+    const t = v.items[vid.id] || { title: vid.id, caption: '' };
+    return `
+          <li class="video-card">
+            <div class="video-frame">
+              <video muted loop playsinline preload="none" poster="${asset(vid.poster)}" width="540" height="960" aria-label="${esc(t.title)}" data-label-play="${esc(v.play)}" data-label-pause="${esc(v.pause)}">
+                <source src="${asset(vid.file)}" type="video/mp4">
+              </video>
+              <button type="button" class="video-toggle js-only" aria-label="${esc(v.play)}"><span aria-hidden="true">▶</span></button>
+              <span class="video-real">● REAL</span>
+            </div>
+            <div class="video-meta">
+              <h3>${esc(t.title)}</h3>
+              <p>${esc(t.caption)}</p>
+              <time datetime="${esc(vid.date)}">${esc(v.filmed)} ${formatDate(vid.date, c)}</time>
+            </div>
+          </li>`;
+  }).join('');
+  return `
+    <section class="section videos" id="videos" aria-labelledby="videos-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker">${esc(v.kicker)}</p>
+          <h2 class="section-title" id="videos-title">${esc(v.title)}</h2>
+          <p class="section-sub">${md(v.subtitle)}</p>
+        </header>
+        <ul class="video-grid">${cards}
+        </ul>
+        <p class="video-note">${esc(v.note)}</p>
+        <div class="video-cta">
+          <p>${esc(v.ctaTitle)}</p>
+          <a class="btn btn-gold btn-lg" href="#donate">${esc(v.cta)} <span aria-hidden="true">🐾</span></a>
+        </div>
+      </div>
+    </section>`;
+}
+function videoLd(c) {
+  return VIDEOS.map((vid) => {
+    const t = c.videos?.items[vid.id] || { title: vid.id, caption: '' };
+    return {
+      '@type': 'VideoObject',
+      name: `${t.title} | Al-Meow Palace`,
+      description: t.caption || t.title,
+      thumbnailUrl: SITE + asset(vid.poster),
+      contentUrl: SITE + asset(vid.file),
+      uploadDate: `${vid.date}T12:00:00-05:00`,
+      ...(vid.duration ? { duration: `PT${Math.round(vid.duration)}S` } : {}),
+      inLanguage: c.htmlLang,
+    };
+  });
+}
+
 /* ---------- Throne Room ---------- */
 const MEDALS = ['🥇', '🥈', '🥉'];
 function thronesBlock(c) {
@@ -307,6 +364,43 @@ function thronesBlock(c) {
         <p class="throne-note">${esc(t.note)}</p>
       </div>
     </section>`;
+}
+
+/** USD goal with a progress bar (only with a real goal amount). */
+function goalBlock(c) {
+  const g = config.goal || {};
+  if (!(Number(g.amount) > 0) || !c.goalBlock) return '';
+  const raised = Math.max(0, Number(g.raised) || 0);
+  const pct = Math.min(100, Math.round((raised / g.amount) * 100));
+  const b = c.goalBlock;
+  return `
+        <div class="progress-card goal-card">
+          <div class="progress-top">
+            <h3 class="progress-title">🎯 ${esc(b.title)}</h3>
+            <p class="progress-figures"><strong>${money(raised, 'USD', c)}</strong> ${esc(b.raisedOf)} ${money(g.amount, 'USD', c)}</p>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(b.title)}">
+            <span class="progress-fill" style="width:${pct}%"></span>
+          </div>
+          <p class="progress-updated">${esc(b.donors)}${g.deadline ? ` ${esc(b.deadline)} ${formatDate(g.deadline, c)}.` : ''}${g.lastUpdated ? ` ${esc(b.updated)} ${formatDate(g.lastUpdated, c)}.` : ''}</p>
+        </div>`;
+}
+
+/** Matching-gift challenge: shown ONLY when a real patron committed to it. */
+function challengeBlock(c, compact = false) {
+  const ch = config.challenge || {};
+  const expired = ch.deadline && ch.deadline < TODAY;
+  if (!ch.active || !ch.matcher || !(Number(ch.matchUpTo) > 0) || expired || !c.challenge) return '';
+  const t = c.challenge;
+  const text = fill(t.text, { matcher: ch.matcher, amount: money(ch.matchUpTo, 'USD', c) });
+  if (compact) return `<p class="unit-pill challenge-pill">${esc(t.kicker)}: ${esc(text)}</p>`;
+  return `
+        <div class="challenge-card">
+          <p class="kicker">${esc(t.kicker)}</p>
+          <h3>${esc(t.title)}</h3>
+          <p>${esc(text)}${ch.deadline ? ` ${esc(fill(t.deadline, { date: formatDate(ch.deadline, c) }))}` : ''}</p>
+          <a class="btn btn-gold btn-md" href="#pay-paypal">${esc(t.cta)} <span aria-hidden="true">🔥</span></a>
+        </div>`;
 }
 
 function progressBlock(c) {
@@ -705,6 +799,7 @@ function jsonLd(c) {
       })),
     },
   ];
+  graph.push(...videoLd(c));
   // Escape "<" so content can never close the script tag.
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c');
 }
@@ -742,6 +837,7 @@ function renderPage(lang) {
   const stickyText = VACANT === 0 ? c.ui.stickyTextNone : VACANT === 1 ? c.ui.stickyTextOne : c.ui.stickyText.replace('3', String(VACANT));
   const altLang = LANGS.find((l) => l !== lang);
   const navItems = [
+    ...(VIDEOS.length ? [['videos', c.nav.videos]] : []),
     ['thrones', c.nav.thrones],
     ['cats', c.nav.cats],
     ['impact', c.nav.impact],
@@ -856,6 +952,8 @@ ${jsonLd(c)}
             <a class="btn btn-gold btn-lg" href="#donate">${esc(c.hero.ctaPrimary)} <span aria-hidden="true">→</span></a>
             <a class="btn btn-ghost btn-lg" href="#thrones">${esc(c.hero.ctaSecondary)}</a>
           </div>
+          ${c.hero.unit ? `<p class="unit-pill">🐟 ${md(c.hero.unit)}</p>` : ''}
+          ${challengeBlock(c, true)}
         </div>
         <figure class="hero-figure">
           <img src="${asset(heroImg)}" alt="${esc(c.hero.imageAlt)}" width="480" height="480" fetchpriority="high" decoding="async">
@@ -865,7 +963,7 @@ ${jsonLd(c)}
         <ul class="hero-hooks">
           ${c.hero.hooks
             .map(
-              (h, i) => `<li><a href="${['#cats', '#thrones', '#thrones'][i] || '#donate'}" class="hook">
+              (h, i) => `<li><a href="${[VIDEOS.length ? '#videos' : '#cats', '#thrones', '#thrones'][i] || '#donate'}" class="hook">
             <span class="hook-icon" aria-hidden="true">${esc(h.icon)}</span>
             <span class="hook-title">${esc(h.title)}</span>
             <span class="hook-text">${esc(h.text)}</span>
@@ -875,6 +973,7 @@ ${jsonLd(c)}
         </ul>
       </div>
     </section>
+${videosBlock(c)}
 ${thronesBlock(c)}
 
     <!-- WHY NOW -->
@@ -923,7 +1022,9 @@ ${thronesBlock(c)}
           <p class="kicker">${esc(c.impact.kicker)}</p>
           <h2 class="section-title" id="impact-title">${esc(c.impact.title)}</h2>
           <p class="section-sub">${md(c.impact.subtitle)}</p>
+          ${c.impact.unit ? `<p class="unit-line">${md(c.impact.unit)}</p>` : ''}
         </header>
+        ${goalBlock(c)}
         <div class="impact" id="impact-form">
           <fieldset class="tier-grid">
             <legend class="sr-only">${esc(c.impact.legend)}</legend>
@@ -958,6 +1059,7 @@ ${thronesBlock(c)}
           <h2 class="section-title" id="donate-title">${esc(c.donate.title)}</h2>
           <p class="section-sub">${md(c.donate.subtitle)}</p>
         </header>
+        ${challengeBlock(c)}
         <div class="pay-grid">${c.donate.order.map((m) => paymentCard(m, c)).join('')}
         </div>
         <div class="after-card">
